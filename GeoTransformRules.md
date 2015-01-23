@@ -7,8 +7,6 @@ Here, I describe the rules for 3D transformations in XLE, and the rationalisatio
 
 [Click here to skip to the conclusion!](#conclusion)
 
-Note: there's some latex markup in this wiki that's not coming though. Sorry, I'll replace it with images soon.
-
 [TOC]
 
 ##What is the best regime for 3D geometry maths?
