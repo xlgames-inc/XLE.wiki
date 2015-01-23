@@ -129,7 +129,7 @@ Let’s make a simple but important rule.
 
 In mathematic notation, we describe a specific element in a matrix with the familiar i, j notation.
 
-![Mij](images\Mij.png)
+![Mij](images/Mij.png)
 <!---
 $$
 {M_{ij}}
@@ -145,8 +145,8 @@ In math we typically start from “1” – but that’s a little inconvenient f
 
 In other words:
 
-![Mij1](images\Mij1.png)
-![Mij2](images\Mij2.png)
+![Mij1](images/Mij1.png)
+![Mij2](images/Mij2.png)
 
 <!---
 $$
@@ -241,7 +241,7 @@ Some notes:
 
 Let’s consider the column vector case again. We found that the translation part of the matrix is in `lhs(0,3), lhs(1,3), lhs(2,3)`. We can go a little further:
 
-![AfflineMat](images\afflinemat.png)
+![AfflineMat](images/afflinemat.png)
 <!---
 $$
 \begin{bmatrix}
