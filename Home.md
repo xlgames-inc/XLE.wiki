@@ -8,10 +8,9 @@ This engine is intended as a starting place for engine developers looking to bui
 
 But please remember that XLE is still very much a work in progress! It is not yet ready for practical uses.
 
-XLE is being developed at the Korean MMORPG company, XL Games.
-Github address: https://github.com/djewsbury/XLE
+XLE is being developed at the Korean MMORPG company, *XL Games*.
 
-[TOC]
+Github address: https://github.com/djewsbury/XLE
 
 ##Key Architecture
 
@@ -58,8 +57,9 @@ It's a massive goal. But I hope that one day XLE can play a part in an active ec
 These pages will provide technical information of interest to engine programmers.
 
 What to read now?
+
 Page | Contents
------ | ----
+---- | ----
 [Getting starting compiling](CompilingFirstSteps) | How to start compiling XLE
 [3D vector math regime](GeoTransformRules) | Coordinate systems and matrix math uses in XLE
 [Scene trees and XLE](SceneTree) | Scene tree (or lack thereof) rationale in XLE
