@@ -5,7 +5,9 @@
 
 Here, I describe the rules for 3D transformations in XLE, and the rationalisation behind them.
 
-[Click here to skip to the conclusion!](#Conclusion)
+[Click here to skip to the conclusion!](#conclusion)
+
+Note: there's some latex markup in this wiki that's not coming though. Sorry, I'll replace it with images soon.
 
 [TOC]
 
@@ -64,8 +66,10 @@ Or, we can consider vectors to be “*row vectors*” – ie, matrices that are 
 
 Notice from the algorithm that the order of multiplication must change. This is particularly important for shaders – consider the following HLSL code:
 
-`float4 worldSpace = mul(LocalToWorld, float4(pt, 1));         // column vector multiplication order`
-`float4 worldSpace = mul(float4(pt, 1), LocalToWorld);         // row vector multiplication order`
+```
+float4 worldSpace = mul(LocalToWorld, float4(pt, 1));         // column vector multiplication order
+float4 worldSpace = mul(float4(pt, 1), LocalToWorld);         // row vector multiplication order
+```
 
 Both cases will compile, and both are mathematically valid. But the result will be very different!
 
@@ -79,7 +83,7 @@ For example, if we want to make a transform matrix that will transform from loca
 
 So, in column vector order (here, operator\* is the matrix multiply operator):
 
-  NaN.     Vector4 result = WorldToCamera_Matrix4x4 * (LocalToWorld_Matrix4x4 * localSpace_Vector4);
+    Vector4 result = WorldToCamera_Matrix4x4 * (LocalToWorld_Matrix4x4 * localSpace_Vector4);
 
 But in row vector order:
 
@@ -430,7 +434,7 @@ http://docs.autodesk.com/3DSMAX/16/ENU/3ds-Max-Help/index.html?url=files/GUID-0F
 
 **Local object space**
 - Right handed
--- *(probably either **+X** or **+Y** is forward)*
+-- (probably either **+X** or **+Y** is forward)
 - **+Z** up
 
 ####Collada natural coordinates
@@ -526,6 +530,7 @@ This is a difficult one; but fortunately mostly only animation programmers need 
 
 Wikipedia lists 12 possibilities:
 **Classic euler angles**		`(z-x-z, x-y-x, y-z-y, z-y-z, x-z-x, y-x-y)`
+
 **Tait–Bryan angles**          	`(x-y-z, y-z-x, z-x-y, x-z-y, z-y-x, y-x-z)`
 
 Most graphics tools support multiple different types. But there are sometimes some tricks to supporting them – for example, sometimes the numbers represent rotations around static axis, while other times they are rotations around previously rotated axes.
