@@ -529,6 +529,7 @@ Another standard is the order of combining *Euler angles*. *Euler angles* are 3 
 This is a difficult one; but fortunately mostly only animation programmers need to think about this one.
 
 Wikipedia lists 12 possibilities:
+
 **Classic euler angles**		`(z-x-z, x-y-x, y-z-y, z-y-z, x-z-x, y-x-y)`
 
 **Tait–Bryan angles**          	`(x-y-z, y-z-x, z-x-y, x-z-y, z-y-x, y-x-z)`
