@@ -4,8 +4,6 @@ Here are some cool coding tricks using the XLE libraries.
 
 XLE is designed to support experimentation. It's helpful to have a few simple syntax tricks to make every-day coding tasks easier.
 
-[toc]
-
 ### StringMeld
 
 There is a function called `XlDynFormatString()`. This can be used to initialise an `std::string` with a some dynamic text using *printf* style formatting. Eg:
@@ -75,6 +73,7 @@ See RenderOverlays/DebugHotKeys.cpp for a good simple example of using this libr
 ### Handy Functions
 
 There are a few handy functions that I use very frequently in XLE:
+
 Function | Purpose | Header
 ---- | ---- | ----
 PtrAdd  | add or subtract a value from a pointer, returning a new pointer to the same type. Constantly useful! | Utility\PtrUtils.h
