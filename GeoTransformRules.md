@@ -129,9 +129,12 @@ Let’s make a simple but important rule.
 
 In mathematic notation, we describe a specific element in a matrix with the familiar i, j notation.
 
+![Mij](images\Mij.png)
+<!---
 $$
 {M_{ij}}
 $$
+-->
 
 Here, **i** is a column index, and **j** is a row index.
 
@@ -142,6 +145,10 @@ In math we typically start from “1” – but that’s a little inconvenient f
 
 In other words:
 
+![Mij1](images\Mij1.png)
+![Mij2](images\Mij2.png)
+
+<!---
 $$
 {M_{ij}} = matrixClass(i-1, j-1)
 $$
@@ -149,6 +156,7 @@ or
 $$
 {M_{ij}} = matrixClass[i-1][j-1]
 $$
+-->
 
 It sounds simple, but some math packages flip the order of **i** and **j**... But that just makes things way too confusing. So let’s make it clear – the order in operator() or operator[] is the mathematical order, row then column.
 
@@ -233,6 +241,8 @@ Some notes:
 
 Let’s consider the column vector case again. We found that the translation part of the matrix is in `lhs(0,3), lhs(1,3), lhs(2,3)`. We can go a little further:
 
+![AfflineMat](images\afflinemat.png)
+<!---
 $$
 \begin{bmatrix}
   R00 & R01 & R02 & Tx \\
@@ -241,6 +251,7 @@ $$
   0 & 0 & 0 & 1
 \end{bmatrix}
 $$
+-->
 
 Here, I’m restricting us to affine transformation matrices. Hopefully the above image it clear – R is the rotation and scale part of the matrix, T is the translation part.
 
@@ -587,7 +598,6 @@ XLE uses the following standard coordinate bases (both **right handed**):
 
 ###Rotations
 Rotation should be **counterclockwise** when looking down the axis of rotation (and should be expressed in radians). Euler angles functions should support multiple different ordering schemes.
-
 
 
 
