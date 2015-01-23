@@ -2,8 +2,6 @@
 
 The first few steps for compiling XLE are a little complicated. Engines are big, and there's a lot of surface-area to make compilation difficult. But here is a step-by-step process.
 
-[toc]
-
 ##Basic requirements (Windows)
 
 XLE currently only includes project files for VS2010 (with Service Pack 1). 
@@ -48,9 +46,7 @@ https://developer.nvidia.com/shadowworks.
 Install to the folder:
 - XLE\ForeignNonDist\GFSDK
 
-You can enable it by setting the define:
-**AO_IMPLEMENTATION** to **AO_IMPLEMENTATION_GFSDK**
-in *SceneEngine\AmbientOcclusion.cpp*
+You can enable it by setting the define **AO_IMPLEMENTATION** to **AO_IMPLEMENTATION_GFSDK** in *SceneEngine\AmbientOcclusion.cpp*
 
 You may need to copy the .dll files to the XLE\Finals_* directories
 
