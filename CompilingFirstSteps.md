@@ -75,6 +75,7 @@ Cannot open include file: 'd3d11_1.h' | This header is part of DirectX11.1, whic
 Errors from "tinythread.h" (like '\_\_asm' keyword not supported) | You might be compiling a x64 configuration. Try Win32.
 warning msb3245: Could not resolve this reference. Could not locate the assembly "Microsoft.Windows.Shell" | You need to install Microsoft Ribbon For WPF. See  https://msdn.microsoft.com/en-us/library/ff799534.aspx
 Failure during conversion to COFF: file invalid or corrupt | You may need to upgrade to Visual Studio 2010 Service Pack 1. Search on MSDN.
+error MC3072: The property 'WindowChrome.IsHitTestVisibleInChrome' does not exist in XML namespace 'clr-namespace:Microsoft.Windows.Shell;assembly=Microsoft.Windows.Shell'. Line 307 Position 48. | The GUI tools are not compiling under VS2013 currently. There is a problem with the Microsoft's ribbon library. However, the rest of the engine should work.
 
 ##Improvements required
 
@@ -83,6 +84,5 @@ Future improvements to make it a little easier
 * Upgrade to VS2012 natively.
 * Setup precompiled headers for faster compiles
 * The .net projects in the solution re-compile every time! This appears to be an issue in Visual Studio related to the resources within these projects. Hopefully it should be fixed with an upgrade to VS2012. If you're not using these projects, you can just remove them from the solution.
-
 
 
