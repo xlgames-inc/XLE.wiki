@@ -16,7 +16,12 @@ For windows development, you should have the following installed:
 
 (You also need .Net 4.0. But that should be included with Visual Studio).
 
-I also use javascript and the Windows Script Host for Visual Studio compiles. I picked this combination because it's available on all Windows PCs without any extra dependencies (though obviously it's limited to Windows PCs)
+###Important note
+
+Building in Visual Studio will execute a javascript script that will modify some of the .obj files. This is for recording build time and date. On some PCs it's possible that executing javascript will be disabled for security. That's ok, it just means that build date and some version information won't be available. 
+To see the scripts, look in Solutions\BuildScripts.js.
+Note that this script will execute "git describe" so it needs to be able to find a version of git.exe to execute.
+I use javascript and the Windows Script Host for this because it's available on all Windows PCs without any extra dependencies (though obviously it's limited to Windows PCs)
 
 ##First Steps
 
