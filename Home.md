@@ -7,7 +7,7 @@
 
 XLE is a work-in-progress multi-platform 3D C++ game engine built for extensibility and efficiency. It's open-source! (licensed under the MIT License)
 
-This engine is intended as a starting place for engine developers looking to build custom solutions. It will procide a working toolset of high quality basic code, a running head-start an engine developer looking to develop custom technology, or a graphics programmer wanting to experiment with some new graphical technique.
+This engine is intended as a starting place for engine developers looking to build custom solutions. It will procide a working toolset of high quality basic code, a running head-start for an engine developer looking to develop custom technology, or a graphics programmer wanting to experiment with some new graphical technique.
 
 But please remember that XLE is still very much a work in progress! It is not yet ready for practical uses.
 
@@ -51,9 +51,11 @@ Of these components, the "SceneEngine" is the largest. Within the scene engine, 
 
 So what's unique about XLE? I hope that XLE can help provide an environment where engine developers can more quickly create custom solutions for games. It's designed to be built upon and customised, so that everything built with it feels unique and different.
 
-Some engines are designed to replace programmers. Well, at least in part. That is to say, content creators can work directly with the engine toolset for most purpose, bypassing programmer support. XLE's philosophy is to empower programmers. To provide programmers with what they need so that they can build custom solutions for their content creators.
+Some engines are designed to replace programmers. Well, at least in part. That is to say, content creators can work directly with the engine toolset for most tasks, bypassing programmer support. 
 
-It's a massive goal. But I hope that one day XLE can play a part in an active ecosystem of high-end games-focused open source technology.
+XLE's philosophy is to empower programmers. To provide programmers with what they need so that they can build custom solutions for their content creators.
+
+It's a massive goal. Other industries achieve these goals by building ecosystems of tools that can cooperate. Even the highest quality products reuse libraries that everyone has access to. But the games industry has had difficulty building that type of environment. I hope that one day XLE can play a small part in an active ecosystem of high-end games-focused open source technology.
 
 ##These pages
 
