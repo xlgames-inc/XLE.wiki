@@ -1,6 +1,7 @@
 #Transformation Machine
 
 Animation playback has a simple goal:
+
 1. Read in data that has been authored by an artist
 1. Then, we need some state information, representing some animation state for "now"
 1. With this state information, produce a linear list of local-to-model transforms
