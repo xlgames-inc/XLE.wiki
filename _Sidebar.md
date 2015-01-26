@@ -1,6 +1,6 @@
-![XLE](https://github.com/djewsbury/XLE/wiki/images/xlelogo3.png)
+![XLE](images/xlelogo3)
 
-**Back to [Home](Home.md)**
+**Back to [Home](Home)**
 
 *Remember to read [Getting Started Compiling](CompilingFirstSteps)*
 
