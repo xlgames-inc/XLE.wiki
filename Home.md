@@ -13,7 +13,7 @@ But please remember that XLE is still very much a work in progress! It is not ye
 
 XLE is being developed at the Korean MMORPG company, *XL Games*.
 
-Github address: https://github.com/djewsbury/XLE
+Github address: https://github.com/djewsbury/XLE. *Please read [Getting starting compiling](CompilingFirstSteps) before compiling!*
 
 ##Key Architecture
 
@@ -63,7 +63,7 @@ What to read now?
 
 Page | Contents
 ---- | ----
-[Getting starting compiling](CompilingFirstSteps) | How to start compiling XLE
+[Getting starting compiling](CompilingFirstSteps) | How to start compiling XLE. Please read first, it's a little complicated.
 [3D vector math regime](GeoTransformRules) | Coordinate systems and matrix math uses in XLE
 [Scene trees and XLE](SceneTree) | Scene tree (or lack thereof) rationale in XLE
 [Coding Tricks](CodingTricks) | Coding tricks with XLE libraries
