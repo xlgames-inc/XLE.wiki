@@ -1,4 +1,4 @@
-![XLE](images/xlelogo3.svg)
+![XLE](images/xlelogo3.png)
 
 ##What is it?
 
@@ -16,7 +16,7 @@ Github address: https://github.com/djewsbury/XLE
 
 What does XLE look like?
 
-![Layers Diagram](images/xle_layers_diagram.svg)
+![Layers Diagram](images/xle_layers_diagram.png)
 
 XLE has been growing and changing rapidly. But there are clear architectural divisions. This diagram shows a rough outline of the major parts of the engine.
 
