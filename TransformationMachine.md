@@ -54,10 +54,10 @@ ProcessNode(node, workingStack, animState)
 
 Imagine we had a tree that looked like:
 - parent
--- child0
--- child1
+ - child0
+ - child1
 - sibling
--- nephew
+ - nephew
 
 This would result in the following commands begin executed:
 
@@ -92,11 +92,11 @@ There are some advantages to doing it this way:
 - some nodes don't have a local-to-parent and some nodes don't need to write a marker. This method works well when we need to skip steps (without any extra if's)
 - We can optimise the Push()es and Pop()s to remove redundant steps. In the command-based form, it's easy to find unnecessary stuff
 - it's very easy to incorporate different ways to build the local-to-parent
--- eg, one node could use a combination of axis-angle pairs, another could combine quaternions. This is useful if we want to use non-quaternion animation parameters for some nodes.
+ - eg, one node could use a combination of axis-angle pairs, another could combine quaternions. This is useful if we want to use non-quaternion animation parameters for some nodes.
 - Everything is linear, so it's easy to load and save
 
 However, there are some disadvantages:
 - it's more difficult to find the transformation for just a single node. If we wanted to find the chain of nodes that ends in a particular leaf, it requires more work
 - it's difficult to change the tree at runtime. Adding and removing nodes is not straight-forward.
--- this follows the XLE philosophy that artists-generated assets should generally be static (except pre-arranged animate-able properties)
+ - this follows the XLE philosophy that artists-generated assets should generally be static (except pre-arranged animate-able properties)
 
