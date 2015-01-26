@@ -9,10 +9,10 @@ However, the automatic upgrade to newer versions of Visual Studio should work.
 
 For windows development, you should have the following installed:
 - **Windows SDK 8.1** (search for Windows SDK on *MSDN.microsoft.com*)
--- this includes the latest DirectX headers
+ - this includes the latest DirectX headers
 - **Java runtime** (https://java.com/download)
 - **Microsoft Ribbon for WPF** (this is used to compile ribbons for )
--- install from https://msdn.microsoft.com/en-us/library/ff799534.aspx
+ - install from https://msdn.microsoft.com/en-us/library/ff799534.aspx
 
 (You also need .Net 4.0. But that should be included with Visual Studio).
 
@@ -80,9 +80,9 @@ error MC3072: The property 'WindowChrome.IsHitTestVisibleInChrome' does not exis
 ##Improvements required
 
 Future improvements to make it a little easier
-* find a way to use Antlr jar without changing CLASSPATH
-* Upgrade to VS2012 natively.
-* Setup precompiled headers for faster compiles
-* The .net projects in the solution re-compile every time! This appears to be an issue in Visual Studio related to the resources within these projects. Hopefully it should be fixed with an upgrade to VS2012. If you're not using these projects, you can just remove them from the solution.
+- find a way to use Antlr jar without changing CLASSPATH
+- Upgrade to VS2012 natively.
+- Setup precompiled headers for faster compiles
+- The .net projects in the solution re-compile every time! This appears to be an issue in Visual Studio related to the resources within these projects. Hopefully it should be fixed with an upgrade to VS2012. If you're not using these projects, you can just remove them from the solution.
 
 

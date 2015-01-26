@@ -398,13 +398,13 @@ So the client programmer isn't thinking about matrix math concepts. Instead, we 
 
 Another way to say this is:
 - If we have a `Matrix` class, that class should represent only a pure mathematical matrix
--- It should only implement functionality that is defined by basic matrix math
--- (inversion, eigen vectors, determinates, etc)
+ - It should only implement functionality that is defined by basic matrix math
+ - (inversion, eigen vectors, determinates, etc)
 - If we have a `Matrix3x4` or `Matrix4x3`, that can't have inversion or determinates
--- Because those operations aren’t defined for a mathematical **3x4** or **4x3** matrix
+ - Because those operations aren’t defined for a mathematical **3x4** or **4x3** matrix
 - But, we can have a `Transform` class, or a set of `Transform` functions 
--- These might be implemented by matrix math
--- But they define functionality specific to geometric transforms
+ - These might be implemented by matrix math
+ - But they define functionality specific to geometric transforms
 
 We can do a similar thing in shaders. But, as it turns out, HLSL is pretty flexible for this stuff.
 
@@ -416,10 +416,10 @@ We can freely choose whether to use **left handed** or **right handed** coordina
 
 It can be really frustrating if we have to flip coordinate systems when exporting from tools. Sometimes it’s not entirely clear where the flip should go.
 - On the raw geometry itself?
--- Then we have to flip the winding order also
+ - Then we have to flip the winding order also
 - On the localToModel transform?
--- Then we have to handle the flip when applying any animation
--- What if we would otherwise just have a identity localToModel?
+ - Then we have to handle the flip when applying any animation
+ - What if we would otherwise just have a identity localToModel?
 
 So, we can save ourselves some hassle by trying to pick a coordinate system that matches as many of our tools as possible. I’ve worked on many games where the in-game coordinate system was different from the coordinate system that the artists use for authoring data – and it’s the kind of problem that just gets more difficult as time goes on.
 
@@ -443,7 +443,7 @@ http://docs.autodesk.com/3DSMAX/16/ENU/3ds-Max-Help/index.html?url=files/GUID-0F
 
 **Local object space**
 - Right handed
--- (probably either **+X** or **+Y** is forward)
+ - (probably either **+X** or **+Y** is forward)
 - **+Z** up
 
 ####Collada natural coordinates

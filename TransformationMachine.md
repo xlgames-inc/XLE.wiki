@@ -4,7 +4,7 @@ Animation playback has a simple goal:
 1. Read in data that has been authored by an artist
 1. Then, we need some state information, representing some animation state for "now"
 1. With this state information, produce a linear list of local-to-model transforms
--- these transforms will be used for bones and rigid nodes in later parts of the pipeline
+ - these transforms will be used for bones and rigid nodes in later parts of the pipeline
 
 Sometimes animation playback might produce colour values or properties values as well. But let's focus on transformation information for now.
 

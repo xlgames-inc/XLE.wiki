@@ -16,13 +16,13 @@ There are a few things that I find a bit awkward about this scheme.
 
 Commonly, nodes are organised in the hierarchy according to the following rules:
 - to take advantage of the local-to-parent inheritance
--- (eg, one object has been placed inside the local space of another object)
+ - (eg, one object has been placed inside the local space of another object)
 - because of locality
--- for hierarchical culling, we group objects together because they are close to each other (for example, in a quad-tree or oct-tree pattern)
--- this will often produce nodes that don't need a local-to-parent transform
--- sometimes objects that want to inherit a local space also want to inherit the parent's locality information (but not always)
+ - for hierarchical culling, we group objects together because they are close to each other (for example, in a quad-tree or oct-tree pattern)
+ - this will often produce nodes that don't need a local-to-parent transform
+ - sometimes objects that want to inherit a local space also want to inherit the parent's locality information (but not always)
 - because they came from the same export
--- eg, a "model root node" will contain nodes that were exported from Max/Maya together in the same export operation
+ - eg, a "model root node" will contain nodes that were exported from Max/Maya together in the same export operation
 
 Sometimes these purposes overlap, but otherwise they don't. Consider the case of attaching a particle effect inside a hierarchy. Maybe smoke coming from a gun barrel. We could attach an effect node in the hierarchy of the weapon model. This would allow us to inherit the local space of the weapon. But we don't really want to inherit the bounding volume of the weapon model (because the smoke will probably extend outside of that bounding volume, in some procedural unpredictable way). So this is a case were the hierarchy purposes don't perfectly overlap.
 
@@ -92,12 +92,12 @@ Sometimes we might need very special behaviour for some special result. Let's co
 
 Ideally, our solution would have these properties:
 - near the gameplay area, trees are manually placed by artists
--- but outside of the gameplay area, in the distance we want to just fill the world with procedurally generated trees
+ - but outside of the gameplay area, in the distance we want to just fill the world with procedurally generated trees
 - When the camera is close to trees, they should appear as models
--- but, distant trees should appear as imposters
+ - but, distant trees should appear as imposters
 - The density of tree placements should fall off with distance from the camera
 - There are only a few different types of trees
--- most tree models will tend to be repeated hundreds of times in the same scene
+ - most tree models will tend to be repeated hundreds of times in the same scene
 
 This might seem like a common case. But there are many special properties to it.
 We could imagine that we could sit down and wrote some code that did this style of tree rendering, and only this style of tree rendering. And actually, it might not take too long to do that. And if we specialised our solution (from top to bottom) to do exactly this, we'd probably get the most efficient result.
