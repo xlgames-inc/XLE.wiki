@@ -39,7 +39,7 @@ Instead, the skeleton has been "compiled" into a linear stream of commands (many
 
 Normally when we traverse the skeleton tree, might might look a little like this recursive algorithm:
 
-```
+```C++
 ProcessNode(node, workingStack, animState)
 {
 	auto localToParent = node.CalculateLocalToParent(animState);
@@ -62,7 +62,7 @@ Imagine we had a tree that looked like:
 
 This would result in the following commands begin executed:
 
-```
+```C++
 workingStack.Push(parent.CalculateLocalToParent(animState));
 workingStack.WriteMarker(parent.GetName());
 
