@@ -67,7 +67,14 @@ Page | Contents
 ---- | ----
 [Getting starting compiling](CompilingFirstSteps) | How to start compiling XLE. Please read first, it's a little complicated.
 [3D vector math regime](GeoTransformRules) | Coordinate systems and matrix math uses in XLE
-[Scene trees and XLE](SceneTree) | Scene tree (or lack thereof) rationale in XLE
 [Coding Tricks](CodingTricks) | Coding tricks with XLE libraries
+
+Some pages on specific XLE techniques:
+
+Page | Contents
+---- | ----
+[Scene trees and XLE](SceneTree) | Scene tree (or lack thereof) rationale in XLE
+[Lighting parser diagram](LightingParserDiagram) | Architecture of the lighting parser, and interaction with the scene parser
+[Transformation machine](TransformationMachine) | Details on the "TransformationMachine" object used for playing back artist-authored animation data
 
 
