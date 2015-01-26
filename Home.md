@@ -1,4 +1,7 @@
-![XLE](images/xlelogo3.png)
+
+<!--- I can't get the normal syntax of images/xlelogo3.png to work for this image. I've no idea why. Also, it appears that github has disabled svg images, perhaps to avoid a security exploit. There are work-arounds, but I will just use pngs (even though all my images should be perfect candidates for vector image formats) -->
+
+![XLE](https://github.com/djewsbury/XLE/wiki/images/xlelogo3.png)
 
 ##What is it?
 
@@ -16,7 +19,7 @@ Github address: https://github.com/djewsbury/XLE
 
 What does XLE look like?
 
-![Layers Diagram](images/xle_layers_diagram.png)
+![Layers Diagram](https://github.com/djewsbury/XLE/wiki/images/xle_layers_diagram.png)
 
 XLE has been growing and changing rapidly. But there are clear architectural divisions. This diagram shows a rough outline of the major parts of the engine.
 
