@@ -80,9 +80,8 @@ error MC3072: The property 'WindowChrome.IsHitTestVisibleInChrome' does not exis
 ##Improvements required
 
 Future improvements to make it a little easier
-- find a way to use Antlr jar without changing CLASSPATH
-- Upgrade to VS2012 natively.
-- Setup precompiled headers for faster compiles
-- The .net projects in the solution re-compile every time! This appears to be an issue in Visual Studio related to the resources within these projects. Hopefully it should be fixed with an upgrade to VS2012. If you're not using these projects, you can just remove them from the solution.
-
+- [ ] find a way to use Antlr jar without changing CLASSPATH
+- [ ] Upgrade to VS2012 natively.
+- [ ] Setup precompiled headers for faster compiles
+- [ ] The .net projects in the solution re-compile every time! This appears to be an issue in Visual Studio related to the resources within these projects. Hopefully it should be fixed with an upgrade to VS2012. If you're not using these projects, you can just remove them from the solution.
 
