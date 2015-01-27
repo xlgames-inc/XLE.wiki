@@ -51,7 +51,7 @@ Of these components, the "SceneEngine" is the largest. Within the scene engine, 
 
 So what's unique about XLE? I hope that XLE can help provide an environment where engine developers can more quickly create custom solutions for games. It's designed to be built upon and customised, so that everything built with it feels unique and different.
 
-Some engines are designed to replace programmers. Well, at least in part. That is to say, content creators can work directly with the engine toolset for most tasks, bypassing programmer support. 
+Some engines are designed to replace programmers. Well, at least in part. That is to say, content creators can work directly with the engine toolset for most tasks, bypassing programmer support.
 
 XLE's philosophy is to empower programmers. To provide programmers with what they need so that they can build custom solutions for their content creators.
 
@@ -66,8 +66,10 @@ What to read now?
 Page | Contents
 ---- | ----
 [Getting starting compiling](CompilingFirstSteps) | How to start compiling XLE. Please read first, it's a little complicated.
+[Best Practices](BP/BestPractices) | Best Practices used while implementing XLE
 [3D vector math regime](GeoTransformRules) | Coordinate systems and matrix math uses in XLE
 [Coding Tricks](CodingTricks) | Coding tricks with XLE libraries
+[Use of exceptions](UseOfExceptions) | Exceptions in XLE, and rationale
 
 Some pages on specific XLE techniques:
 
@@ -76,5 +78,3 @@ Page | Contents
 [Scene trees and XLE](SceneTree) | Scene tree (or lack thereof) rationale in XLE
 [Lighting parser diagram](LightingParserDiagram) | Architecture of the lighting parser, and interaction with the scene parser
 [Transformation machine](TransformationMachine) | Details on the "TransformationMachine" object used for playing back artist-authored animation data
-
-

@@ -1,0 +1,26 @@
+#Best Practices
+
+This sections contains best practices and style rules used within XLE.
+
+#Contents
+
+Page | Description
+--- | ----
+[Naming Conventions](NamingConventions) | Guidelines for naming identifiers
+[Order Of Interest Rule](OrderOfInterestRule) | Writing good class definitions
+[Writing Effective Comments](WritingEffectComments) | Writing comments in XLE
+[Meaningful Naming](MeaningfulNaming) | Guidelines for inventing meaningful names
+[Virtual Destructors](VirtualDestructors) | Class with virtual methods should have a virtual destructor
+[Move Constructors Never Throw](MoveOperatorsNeverThrow) | Move operators and constructors should be marked never_throw
+[Exceptions And Constructors](ExceptionsAndConstructors) | Rules for exceptions thrown from constructors
+[Explicit Literal Types](ExplicitLiteralTypes) | Be explicit about types of literals
+
+#Outline
+
+It's recommended that all code in XLE follows these practices as much as possible.
+
+However, that said, all rules are made to be broken. Many practices have their exceptions, and there are always situations where the only practical solution is a special-case solution.
+
+But. This is important -- if you choose not to follow the best practices outlined here, then you should have a good reason for it, and you should know what you're doing. If you have some doubt about your decisions, then just following the practices is best.
+
+Every practice is provided with details and rationale detailing the intentions behind it. 
