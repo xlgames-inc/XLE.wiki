@@ -6,7 +6,7 @@ Identifier type | Example | Naming
 ---- | ---- | ----
 Functions and methods | `DoSomething()` | Camel case, begin with a capital. This applies equally to methods, global "free" functions and file scope static functions
 Classes, structs and namespaces | `class FooBar` | Camel case, begin with a capital
-Typedefs and template renames | 'typedef ... RenamedType' | Camel case, begin with a capital
+Typedefs and template renames | `typedef ... RenamedType` | Camel case, begin with a capital
 Member variables | `_myName` | Begin with an underscore, and then a lower case letter
 Function-scope variables and function parameters | `someVariable` | Camel case, begin with a lower case letter
 Static member variables | `s_instance` | Begin with a lower case 's', then an underscore, and then a lower case letter
