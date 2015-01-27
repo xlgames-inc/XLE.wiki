@@ -8,7 +8,7 @@ Page | Description
 --- | ----
 [Naming Conventions](NamingConventions) | Guidelines for naming identifiers
 [Order Of Interest Rule](OrderOfInterestRule) | Writing good class definitions
-[Writing Effective Comments](WritingEffectComments) | Writing comments in XLE
+[Writing Effective Comments](WritingEffectiveComments) | Writing comments in XLE
 [Meaningful Naming](MeaningfulNaming) | Guidelines for inventing meaningful names
 [Virtual Destructors](VirtualDestructors) | Class with virtual methods should have a virtual destructor
 [Move Constructors Never Throw](MoveOperatorsNeverThrow) | Move operators and constructors should be marked never_throw
