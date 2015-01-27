@@ -43,7 +43,7 @@ float result = complex.RealPart() * 3.1415;
 
 Even if we know that `complex.RealPart()` returns a single precision number, the compile will promote the operation to double because the literal is double. Have you ever tried scanning code to see if all of the little 'f's are there at the end of floating point numbers? It's not easy!
 
-The compiler is conservative with promotion. If two operands are of different types, it will tend to choose the largest (and so most expensive) type. That's not always what we want.
+The compiler is can promote the type of operands used in an operation in many cases. If two operands are of different types, it will tend to choose the largest (and so most expensive) type. That's not always what we want.
 
 Some compilers will give you warnings to help catch some of these cases.
 
