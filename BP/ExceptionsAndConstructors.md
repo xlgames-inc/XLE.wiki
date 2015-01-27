@@ -55,7 +55,7 @@ So, the rule is this:
 
 Consider the following:
 
-```C+++
+```C++
 class ConfigFile
 {
 public:
@@ -91,7 +91,7 @@ If the caller handles the exception, execution will continue. But the destructor
 How can we write this better? One way is to separate the file handling into another class:
 
 
-```C+++
+```C++
 class BasicFile
 {
 public:
