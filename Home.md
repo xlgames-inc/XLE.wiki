@@ -66,7 +66,8 @@ What to read now?
 Page | Contents
 ---- | ----
 [Getting starting compiling](CompilingFirstSteps) | How to start compiling XLE. Please read first, it's a little complicated.
-[Best Practices](BestPractices) | Best Practices used while implementing XLE
+[Layer Diagram](LayerDiagram) | Details about the top-level physical architecture of XLE
+[Best Practices](BestPractices) | Best Practices used in XLE
 [3D vector math regime](GeoTransformRules) | Coordinate systems and matrix math uses in XLE
 [Coding Tricks](CodingTricks) | Coding tricks with XLE libraries
 [Use of exceptions](UseOfExceptions) | Exceptions in XLE, and rationale
