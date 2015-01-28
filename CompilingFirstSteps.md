@@ -11,7 +11,7 @@ For windows development, you should have the following installed:
 - **Windows SDK 8.1** (search for Windows SDK on *MSDN.microsoft.com*)
  - this includes the latest DirectX headers
 - **Java runtime** (https://java.com/download)
-- **Microsoft Ribbon for WPF** (this is used to compile ribbons for )
+- **Microsoft Ribbon for WPF** (this is used to compile ribbons for GUI tools)
  - install from https://msdn.microsoft.com/en-us/library/ff799534.aspx
 
 (You also need .Net 4.0. But that should be included with Visual Studio).
@@ -45,7 +45,7 @@ Note that to actually change ribbon in the tools, you'll also need Windows SDK 7
 
 XLE can link against the ambient occlusion dll from nVidia's Gameworks Visual FX. It's a quite good ambient occlusion implementation, and it's used in a number of high end games. 
 
-In fact, nvidia's solution is so good, I haven't bothered to implement a separate AO implementation in XLE. I recommend grabbing the nvidia solution from here:
+In fact, nVidia's solution is so good, I haven't bothered to implement a separate AO implementation in XLE. I recommend grabbing the nvidia solution from here:
 https://developer.nvidia.com/shadowworks.
 
 Install to the folder:
