@@ -2,5 +2,7 @@
 
 **Back to [Home](Home)**
 
-*Remember to read [Getting Started Compiling](CompilingFirstSteps)*
-
+Recommended pages: <BR>
+[Getting Started Compiling](CompilingFirstSteps) <BR>
+[Layer Diagram](LayerDiagram) <BR>
+[Best Practices](BestPractices) <BR>
