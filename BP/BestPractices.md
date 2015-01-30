@@ -14,6 +14,7 @@ Page | Description
 [Move Constructors Never Throw](MoveOperatorsNeverThrow) | Move operators and constructors should be marked never_throw
 [Exceptions And Constructors](ExceptionsAndConstructors) | Rules for exceptions thrown from constructors
 [Explicit Literal Types](ExplicitLiteralTypes) | Be explicit about types of literals
+[Insulation in C++](InsulationOfImplementation) | Insulation of implementation details
 
 #Outline
 
@@ -23,4 +24,4 @@ However, that said, all rules are made to be broken. Many practices have their e
 
 But. This is important -- if you choose not to follow the best practices outlined here, then you should have a good reason for it, and you should know what you're doing. If you have some doubt about your decisions, then just following the practices is best.
 
-Every practice is provided with details and rationale detailing the intentions behind it. 
+Every practice is provided with details and rationale detailing the intentions behind it.
