@@ -79,3 +79,7 @@ Page | Contents
 [Scene trees and XLE](SceneTree) | Scene tree (or lack thereof) rationale in XLE
 [Lighting parser diagram](LightingParserDiagram) | Architecture of the lighting parser, and interaction with the scene parser
 [Transformation machine](TransformationMachine) | Details on the "TransformationMachine" object used for playing back artist-authored animation data
+
+##Code documentation
+You can also find code documentation here:
+[XLE Code Documentation](http://djewsbury.github.io/XLEDoc/html/index.html)
