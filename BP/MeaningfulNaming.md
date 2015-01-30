@@ -84,3 +84,8 @@ public:
 bool operator(const Foo& lhs, const Foo& rhs);
 
 ```
+
+
+###NamingTransforms
+
+Prefer to use "AToB" type names for geometric transforms. Eg, `localToWorld`, `cellToProjection,` `worldToView`. These tend to be clearer than `viewTransform,` `cellTransform,` etc.

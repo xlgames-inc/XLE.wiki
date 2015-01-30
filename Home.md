@@ -69,8 +69,8 @@ Page | Contents
 [Layer Diagram](LayerDiagram) | Details about the top-level physical architecture of XLE
 [Best Practices](BestPractices) | Best Practices used in XLE
 [3D vector math regime](GeoTransformRules) | Coordinate systems and matrix math uses in XLE
-[Coding Tricks](CodingTricks) | Coding tricks with XLE libraries
 [Use of exceptions](UseOfExceptions) | Exceptions in XLE, and rationale
+[Roadmap](Roadmap) | Some areas for future development
 
 Some pages on specific XLE techniques:
 
@@ -79,6 +79,7 @@ Page | Contents
 [Scene trees and XLE](SceneTree) | Scene tree (or lack thereof) rationale in XLE
 [Lighting parser diagram](LightingParserDiagram) | Architecture of the lighting parser, and interaction with the scene parser
 [Transformation machine](TransformationMachine) | Details on the "TransformationMachine" object used for playing back artist-authored animation data
+[Coding Tricks](CodingTricks) | Coding tricks with XLE libraries
 
 ##Code documentation
 You can also find code documentation here:
