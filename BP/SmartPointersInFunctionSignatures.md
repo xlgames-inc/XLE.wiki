@@ -2,7 +2,7 @@
 
 **Consider** using smart_ptrs in function signatures to denote memory semantics.
 
-In older C++ code, have you ever seen something like this:
+In older C++ code, have you ever seen something like this?
 
 ```C++
 Object* CreateObject();     // warning -- caller must delete
@@ -115,7 +115,7 @@ Here are most useful cases:
 void Function(const Object& obj); // obj must be valid, and cannot be null
 void Function(Object* obj);       // this function will do something sensible if obj is null
 
-// A useful pattern is this:
+// The following is a useful pattern:
 // Use of a unique_ptr<> here makes it explicit that this function will
 // take ownership of the object, and delete it sometime before application
 // shutdown.
