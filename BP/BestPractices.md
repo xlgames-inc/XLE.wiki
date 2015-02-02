@@ -16,6 +16,7 @@ Page | Description
 [Explicit Literal Types](ExplicitLiteralTypes) | Be explicit about types of literals
 [Insulation in C++](InsulationOfImplementation) | Insulation of implementation details
 [Smart ptrs & functions](SmartPointersInFunctionSignatures) | Use of smart pointers for function parameters and return types
+[RAII](RAII) | Resource Allocation Is Initialisation principle
 
 #Outline
 
