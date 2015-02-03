@@ -60,8 +60,18 @@ There's lot of rendering technologies to incorporate:
 
 I like to have a lot of visual debugging and profiling tools built into an engine. There's some framework for that in XLE, but it still feels like there's a lot to come.
 
+##Extensibility!
+
+XLE is intended to be extensible. That is, it should be possible to integrate code and techniques from a variety of sources. Or even to replace XLE's native solutions with alternative solutions. We want to make it possible to integrate XLE with other large scale codebases. So if someone wanted to integrate XLE with a given 2d engine, or ui engine -- that should be possible. Or use a certain asset processing path. Or mix and match asset formats with another engine. Or use just one feature from XLE with some other large codebase. Ideally these should be possible.
+Since XLE is open-source maybe the approach it should take for large-scale extensibility is different from a traditional engine. That is, maybe it's not just a matter of providing APIs for and interfaces for extensibility. Anyone can change any code, anyway. Perhaps the real key is in the architecture -- building a design that can be violently cracked open without destroying the whole. Like a Jenga that stays up, even after all of the pieces have been removed.
+With this in mind, we should see continual improvements for extensibility as time goes on.
+
 ###Optimisation
 
 XLE has only minor optimisation so far. There are some major performance problems at the moment, and plenty of optimisation to come.
 
 In particularly, there still needs to be a lot of work related to run-time memory manager. Due to the development time restrictions, it feels like we can't afford to have too many limits on use of the heap. But to get the performance we want, we will need to have smart methods for managing run-time allocations (including more custom heaps, etc).
+
+But while there hasn't been a lot of optimisation yet, that isn't to say there hasn't been thought towards performance. It's impossible to build a successful game engine without keeping performance in mind from day one. But part of planning for performance means recognising that the optimisation of certain parts can (and should) be delayed for a later date.
+
+
