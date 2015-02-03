@@ -9,7 +9,7 @@ But we can't create data for the engine (or build practical uses of it) until th
 
 There's a kind of co-dependency between the engine and it's clients. What it means is that things can progress most naturally if they happen in a incremental way. A little bit of technology over here. Then a bit over there. Then a bit over way over there. Then returning to the first.
 
-Have you about how Michelangelo created his sculptures? Parts would emerge fully-formed from the marble as he went along. But part of the marble always remained unshaped block of marble, until the very end. But his work remained just a collection of parts, until the final day when it was all finished.
+Have you about how Michelangelo created his sculptures? Parts would emerge fully-formed from the marble as he went along. But part of the marble always remained unshaped block of marble, until the very end. But his work remained just a collection of parts, emerging at angles from untouched stone -- until the final day when it was all finished.
 
 ##What's next for XLE
 
