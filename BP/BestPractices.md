@@ -17,6 +17,7 @@ Page | Description
 [Insulation in C++](InsulationOfImplementation) | Insulation of implementation details
 [Smart ptrs & functions](SmartPointersInFunctionSignatures) | Use of smart pointers for function parameters and return types
 [RAII](RAII) | Resource Allocation Is Initialisation principle
+[Self-Sufficient Headers](SelfSufficientHeaders) | Practices for headers and `#include` statements
 
 #Outline
 
