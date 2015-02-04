@@ -15,12 +15,16 @@ Here, resource allocation can mean many things:
 - allocating a graphics API resource
 - opening a file or network connection
 - allocating from a fixed pool (of memory, or keys, or any resources)
+
+Note that we're using a very broad definition for "resource allocation." It is not just allocating memory. It could include things like:
 - taking a reference to a reference counted object
+- locking a mutex
+- "begin"ing a profile event that requires a future "end"
 
 A more general description could be to say this:
 - a "resource allocation" operation is any operation that requires cleanup
 
-Also note that many resource allocation operations can fail, unexpectedly, at run-time (eg, out of memory, or missing file). This means that resource allocation operations tend to be the least reliable operations.
+Also note that many resource allocation operations can fail, unexpectedly, at run-time (eg, out of memory, missing file, deadlock on mutex lock). This means that resource allocation operations tend to be the least reliable operations.
 
 ###Example
 
