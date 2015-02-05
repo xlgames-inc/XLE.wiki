@@ -10,6 +10,7 @@ Page | Description
 [Order Of Interest Rule](OrderOfInterestRule) | Writing good class definitions
 [Writing Effective Comments](WritingEffectiveComments) | Writing comments in XLE
 [Meaningful Naming](MeaningfulNaming) | Guidelines for inventing meaningful names
+[Smart rvalue references](SmartRValueReferences) | Guidelines for use of rvalue references and move operations
 [Virtual Destructors](VirtualDestructors) | Class with virtual methods should have a virtual destructor
 [Move Constructors Never Throw](MoveOperatorsNeverThrow) | Move operators and constructors should be marked never_throw
 [Exceptions And Constructors](ExceptionsAndConstructors) | Rules for exceptions thrown from constructors
@@ -28,3 +29,5 @@ However, that said, all rules are made to be broken. Many practices have their e
 But. This is important -- if you choose not to follow the best practices outlined here, then you should have a good reason for it, and you should know what you're doing. If you have some doubt about your decisions, then just following the practices is best.
 
 Every practice is provided with details and rationale detailing the intentions behind it.
+
+Every practice beings with "**Consider**," "**Prefer**," or "**Always**". Hopeful the intention there is clear. While all good practices are important, the ones that are marked "always" tend to have further-reaching effects.

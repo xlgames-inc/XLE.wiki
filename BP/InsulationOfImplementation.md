@@ -1,6 +1,6 @@
 #Insulation in C++
 
-**Prefer** to minimize header dependencies (in all cases).
+**Always** minimize header dependencies.
 
 **Consider** insulating implementation details from clients.
 
