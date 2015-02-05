@@ -50,7 +50,7 @@ Because it doesn't have a name, we can never refer to that temporary object agai
 
 We can convert a lvalue to an rvalue using `std::move().`
 
-```C+++
+```C++
 Object lvalueObj("SomeInitialiser");
 obj = std::move(lvalueObj);
 ```
