@@ -71,6 +71,7 @@ Page | Contents
 [3D vector math regime](GeoTransformRules) | Coordinate systems and matrix math uses in XLE
 [Use of exceptions](UseOfExceptions) | Exceptions in XLE, and rationale
 [Roadmap](Roadmap) | Some areas for future development
+[Ruminations](Ruminations) | Some ideas and considerations about future features and behaviour
 
 Some pages on specific XLE techniques:
 
