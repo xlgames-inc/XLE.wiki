@@ -66,6 +66,7 @@ What to read now?
 Page | Contents
 ---- | ----
 [Getting starting compiling](CompilingFirstSteps) | How to start compiling XLE. Please read first, it's a little complicated.
+[Reused Libraries](ReusedLibraries) | Re-used open source libraries and licenses
 [Layer Diagram](LayerDiagram) | Details about the top-level physical architecture of XLE
 [Best Practices](BestPractices) | Best Practices used in XLE
 [3D vector math regime](GeoTransformRules) | Coordinate systems and matrix math uses in XLE
