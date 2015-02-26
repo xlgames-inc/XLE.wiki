@@ -82,6 +82,7 @@ Page | Contents
 [Lighting parser diagram](LightingParserDiagram) | Architecture of the lighting parser, and interaction with the scene parser
 [Transformation machine](TransformationMachine) | Details on the "TransformationMachine" object used for playing back artist-authored animation data
 [Coding Tricks](CodingTricks) | Coding tricks with XLE libraries
+[Multi-platform](Multiplatform) | Multi-platform status
 
 ##Code documentation
 You can also find code documentation here:
