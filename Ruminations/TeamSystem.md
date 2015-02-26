@@ -136,8 +136,12 @@ This has some great advantages:
 
 "Commits" are also a handy way to collect changes into a clear packet. We don't want too many commits, because it would make the history overwhelming. Commits also have a message and username attached, which again is important to make a meaningful history.
 
-I heard that when "git" was first developed, it was just a bunch of bash scripts. Then it was expanded, eventually ported to C, then GUI tools where developed, and so one. It started very humbly, and then grew and grew. This sort of suggests to me that the same kind of approach could be used for this system within XLE. It only needs minimal functionality to start with, using some basic bindings and reused functionality. But,  if we pick the best methods, over time it can grow and grow.
+There are some disadvantages to this method, however:
+- less straight-forward to upgrade data to latest version
+- more difficult to get instantaneous broadcast of changes
+- no built-in support for queries and searches
 
+I heard that when "git" was first developed, it was just a bunch of bash scripts. Then it was expanded, eventually ported to C, then GUI tools where developed, and so one. It started very humbly, and then grew and grew. This sort of suggests to me that the same kind of approach could be used for this system within XLE. It only needs minimal functionality to start with, using some basic bindings and reused functionality. But, if we pick the best methods, over time it can grow and grow.
 
 ## Considerations
 
