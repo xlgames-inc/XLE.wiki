@@ -7,3 +7,4 @@ Sometimes there are multiple solutions to a given problem, and it takes some tim
 Page | Description
 ---- | ----
 [DLL Behaviour](DLLBehaviour) | Possibilities for dynamic linking behaviour
+[Team System](TeamSystem) | Sharing data between team members
