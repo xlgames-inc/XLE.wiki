@@ -87,3 +87,9 @@ Page | Contents
 ##Code documentation
 You can also find code documentation here:
 [XLE Code Documentation](http://djewsbury.github.io/XLEDoc/html/index.html)
+
+
+##Dev team contact
+
+Please use: xle@xlgames.com to contact the dev team (in English or Korean).
+
