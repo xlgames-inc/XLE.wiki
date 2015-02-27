@@ -41,6 +41,16 @@ Java is used to execute Antlr, which is used for the shader parser. The Antlr ex
 
 Note that to actually change ribbon in the tools, you'll also need Windows SDK 7.1. Ahh, it's a hassle. But I've included the output .ribbon file in git so most people won't need that.
 
+##Unzip foreign libraries
+
+You must do the following manually:
+
+1. Open the folder: **Foreign\OpenCOLLADA\COLLADASaxFrameworkLoader**
+1. Unzip **CompressedLibFiles.7z** using 7-Zip (http://www.7-zip.org/)
+1. Just use "Extract Here" -- this will create a new "lib" folder
+
+The .lib files for this library are a little too big for Github (and anyway, it's just inconvenient if they are very large). There seems to be some problem in these .lib files, it's not clear why they are so big and wierd.
+
 ##Optional installs
 
 XLE can link against the ambient occlusion dll from nVidia's Gameworks Visual FX. It's a quite good ambient occlusion implementation, and it's used in a number of high end games. 
@@ -89,4 +99,3 @@ Future improvements to make it a little easier
 - [ ] Upgrade to VS2012 natively.
 - [ ] Setup precompiled headers for faster compiles
 - [ ] The .net projects in the solution re-compile every time! This appears to be an issue in Visual Studio related to the resources within these projects. Hopefully it should be fixed with an upgrade to VS2012. If you're not using these projects, you can just remove them from the solution.
-
