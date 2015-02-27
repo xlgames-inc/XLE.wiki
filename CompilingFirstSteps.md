@@ -77,6 +77,11 @@ warning msb3245: Could not resolve this reference. Could not locate the assembly
 Failure during conversion to COFF: file invalid or corrupt | You may need to upgrade to Visual Studio 2010 Service Pack 1. Search on MSDN.
 error MC3072: The property 'WindowChrome.IsHitTestVisibleInChrome' does not exist in XML namespace 'clr-namespace:Microsoft.Windows.Shell;assembly=Microsoft.Windows.Shell'. Line 307 Position 48. | The GUI tools are not compiling under VS2013 currently. There is a problem with the Microsoft's ribbon library. However, the rest of the engine should work.
 
+##Dev team contact
+
+The build process is complicated, so you may encounter problems.
+If you can't compile, please contact the dev team at: xle@xlgames.com.
+
 ##Improvements required
 
 Future improvements to make it a little easier
