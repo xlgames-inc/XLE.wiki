@@ -7,7 +7,7 @@
 
 XLE is a work-in-progress multi-platform 3D C++ game engine built for extensibility and efficiency. It's open-source! (licensed under the MIT License)
 
-This engine is intended as a starting place for engine developers looking to build custom solutions. It will procide a working toolset of high quality basic code, a running head-start for an engine developer looking to develop custom technology, or a graphics programmer wanting to experiment with some new graphical technique.
+This engine is intended as a starting place for engine developers looking to build custom solutions. It will provide a working toolset of high quality basic code, a running head-start for an engine developer looking to develop custom technology, or a graphics programmer wanting to experiment with some new graphical technique.
 
 But please remember that XLE is still very much a work in progress! It is not yet ready for practical uses.
 
