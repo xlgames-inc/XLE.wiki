@@ -4,8 +4,8 @@ The first few steps for compiling XLE are a little complicated. Engines are big,
 
 ##Basic requirements (Windows)
 
-XLE currently only includes project files for VS2010 (with Service Pack 1). 
-However, the automatic upgrade to newer versions of Visual Studio should work.
+XLE currently only includes project files for VS2013 (with Update 3).
+If you need Visual Studio, you can get a "community edition" from http://www.visualstudio.com.
 
 For windows development, you should have the following installed:
 - **Windows SDK 8.1** (search for Windows SDK on *MSDN.microsoft.com*)
@@ -18,7 +18,7 @@ For windows development, you should have the following installed:
 
 ###Important note
 
-Building in Visual Studio will execute a javascript script that will modify some of the .obj files. This is for recording build time and date. On some PCs it's possible that executing javascript will be disabled for security. That's ok, it just means that build date and some version information won't be available. 
+Building in Visual Studio will execute a javascript script that will modify some of the .obj files. This is for recording build time and date. On some PCs it's possible that executing javascript will be disabled for security. That's ok, it just means that build date and some version information won't be available.
 To see the scripts, look in Solutions\BuildScripts.js.
 Note that this script will execute "git describe" so it needs to be able to find a version of git.exe to execute.
 I use javascript and the Windows Script Host for this because it's available on all Windows PCs without any extra dependencies (though obviously it's limited to Windows PCs)
@@ -33,7 +33,7 @@ Variable | Value
 **XLE_DIR** |  Root XLE directory (eg, c:\XLE). This can be skipped if just compiling the samples for XLE. But game code that uses XLE won't sit in the same directory structure as XLE, so we need this define to find XLE header #included from game code.
 **CLASSPATH** | Class path is used by Java to find java executables. You must add antlr jar to your class path *(it should be << xle dir >>\Foreign\Antlr-3.4\antlr-3.4-complete.jar)*
 
-You must make sure that Visual Studio can find java.exe. 
+You must make sure that Visual Studio can find java.exe.
 - You can add java to your path
 - or you can use the "Executable Directories" part of your Microsoft.Cpp.*.user.props
 
@@ -53,7 +53,7 @@ The .lib files for this library are a little too big for Github (and anyway, it'
 
 ##Optional installs
 
-XLE can link against the ambient occlusion dll from nVidia's Gameworks Visual FX. It's a quite good ambient occlusion implementation, and it's used in a number of high end games. 
+XLE can link against the ambient occlusion dll from nVidia's Gameworks Visual FX. It's a quite good ambient occlusion implementation, and it's used in a number of high end games.
 
 In fact, nVidia's solution is so good, I haven't bothered to implement a separate AO implementation in XLE. I recommend grabbing the nvidia solution from here:
 https://developer.nvidia.com/shadowworks.
@@ -86,10 +86,10 @@ You may encounter one of the following errors while compiling for the first time
 
 Error | Solution
 ---- | -----
-Cannot open include file: 'd3d11_1.h' | This header is part of DirectX11.1, which is distributed in Windows SDK 8.1. XLE needs some way to know where your Windows SDK is. You have 2 options. You can: <ul><li>set your **WINSDK_DIR** environment variable.</li><li>Or (if you know what you're doing), you can modify your Microsoft.Cpp.Win32.user.props & Microsoft.Cpp.x64.user.props files to point to the "shared" and "um" include and library folders in the sdk</li></ul> 
+Cannot open include file: 'd3d11_1.h' | This header is part of DirectX11.1, which is distributed in Windows SDK 8.1. XLE needs some way to know where your Windows SDK is. You have 2 options. You can: <ul><li>set your **WINSDK_DIR** environment variable.</li><li>Or (if you know what you're doing), you can modify your Microsoft.Cpp.Win32.user.props & Microsoft.Cpp.x64.user.props files to point to the "shared" and "um" include and library folders in the sdk</li></ul>
 Errors from "tinythread.h" (like '\_\_asm' keyword not supported) | You might be compiling a x64 configuration. Try Win32.
 warning msb3245: Could not resolve this reference. Could not locate the assembly "Microsoft.Windows.Shell" | You need to install Microsoft Ribbon For WPF. See  https://msdn.microsoft.com/en-us/library/ff799534.aspx
-Failure during conversion to COFF: file invalid or corrupt | You may need to upgrade to Visual Studio 2010 Service Pack 1. Search on MSDN.
+Failure during conversion to COFF: file invalid or corrupt | You may need to upgrade to the latest version of Visual Studio. Search on www.visualstudio.com.
 error MC3072: The property 'WindowChrome.IsHitTestVisibleInChrome' does not exist in XML namespace 'clr-namespace:Microsoft.Windows.Shell;assembly=Microsoft.Windows.Shell'. Line 307 Position 48. | The GUI tools are not compiling under VS2013 currently. There is a problem with the Microsoft's ribbon library. However, the rest of the engine should work.
 After running, just get a lot of InvalidResource exceptions | Make sure you have d3dcompiler_47.dll in the same directory as your executable
 
@@ -102,8 +102,6 @@ If you can't compile, please contact the dev team at: xle@xlgames.com.
 
 Future improvements to make it a little easier
 - [ ] find a way to use Antlr jar without changing CLASSPATH
-- [ ] Upgrade to VS2012 natively.
 - [ ] Setup precompiled headers for faster compiles
 - [ ] The .net projects in the solution re-compile every time! This appears to be an issue in Visual Studio related to the resources within these projects. Hopefully it should be fixed with an upgrade to VS2012. If you're not using these projects, you can just remove them from the solution.
 - [ ] better error messages when d3dcompiler_47.dll can't be found
-
