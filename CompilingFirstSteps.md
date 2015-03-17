@@ -29,7 +29,7 @@ Please set the following environment variables:
 
 Variable | Value
 ----- | -----
-**WINSDK_DIR** | The install directory for the Windows 8.1 SDK (default: *C:\Program Files (x86)\Windows Keys\8.1*). This is required so that XLE can find the include and header files for the SDK. See *x86.props* and *x64.props* for details about how this is referenced.
+**WINSDK_DIR** | The install directory for the Windows 8.1 SDK (default: *C:\Program Files (x86)\Windows Kits\8.1*). This is required so that XLE can find the include and header files for the SDK. See *x86.props* and *x64.props* for details about how this is referenced.
 **XLE_DIR** |  Root XLE directory (eg, c:\XLE). This can be skipped if just compiling the samples for XLE. But game code that uses XLE won't sit in the same directory structure as XLE, so we need this define to find XLE header #included from game code.
 **CLASSPATH** | Class path is used by Java to find java executables. You must add antlr jar to your class path *(it should be << xle dir >>\Foreign\Antlr-3.4\antlr-3.4-complete.jar)*
 
