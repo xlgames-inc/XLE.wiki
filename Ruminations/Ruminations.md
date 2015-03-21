@@ -9,3 +9,4 @@ Page | Description
 [DLL Behaviour](DLLBehaviour) | Possibilities for dynamic linking behaviour
 [Team System](TeamSystem) | Sharing data between team members
 [Reflection In C++](ReflectionInCpp) | Implementing type reflection for UI binding
+[Assets In Tools](AssetsInTools) | Dealing with changes made to "assets" in tools
