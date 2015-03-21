@@ -114,6 +114,31 @@ Also, consider the above example with `AVerySmartFunction()`. We don't know if t
 
 Maybe the current implementation of `AVerySmartFunction()` won't call any move operators or move constructors. So today, it's fine. But maybe sometime in the future, `AVerySmartFunction()` could be changed. Then the calling code could mysteriously (and unexpectedly) stop working.
 
+####Exception for swap method
+
+Every rule has an exception. Consider the following code:
+```C++
+template<typename Type>
+  void Swap(Type& lhs, Type& rhs) never_throws
+{
+  Type temp = std::move(lhs);
+  lhs = std::move(rhs);
+  rhs = std::move(temp);
+}
+```
+
+This function will swap the contents of two objects using the move constructor and operator. On the first line of the function, we move data out of `lhs`. But on the next line, we then move new data into `lhs`. (We then do the same thing for `rhs`). 
+
+This violates our "revoke the name" rule, because we are using `lhs` after moving data out of it. But it's necessary for this type of swap behaviour. And this is useful because it only uses the move constructor and move operator of `Type` and those should never throw.
+
+So this leaves us with 2 valid things that can be done with an object after it's contents have been moved out:
+- the object can be destroyed
+- or we can move new data into the object
+
+It seems unlikely that we would need to do this kind of thing in any situation other than implementing a swap pattern like this. But then again, every rule has it's exception.
+
+It would be interesting to consider whether copying new data into an object should be allowed. Conceivably, the preconditions for the swap operator should be similar to the move operator. But why would we need to do that?
+
 ###Copy constructors and copy operators can hide move constructors and move operators
 
 Consider:
