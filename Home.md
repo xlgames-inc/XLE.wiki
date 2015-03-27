@@ -1,7 +1,7 @@
 
 <!--- I can't get the normal syntax of images/xlelogo3.png to work for this image. I've no idea why. Also, it appears that github has disabled svg images, perhaps to avoid a security exploit. There are work-arounds, but I will just use pngs (even though all my images should be perfect candidates for vector image formats) -->
 
-![XLE](https://github.com/djewsbury/XLE/wiki/images/xlelogo3.png)
+![XLE](https://github.com/xlgames-inc/XLE/wiki/images/xlelogo3.png)
 
 ##What is it?
 
@@ -13,13 +13,13 @@ But please remember that XLE is still very much a work in progress! It is not ye
 
 XLE is being developed at the Korean MMORPG company, *XL Games*.
 
-Github address: https://github.com/djewsbury/XLE. *Please read [Getting starting compiling](CompilingFirstSteps) before compiling!*
+Github address: https://github.com/xlgames-inc/XLE. *Please read [Getting starting compiling](CompilingFirstSteps) before compiling!*
 
 ##Key Architecture
 
 What does XLE look like?
 
-![Layers Diagram](https://github.com/djewsbury/XLE/wiki/images/xle_layers_diagram.png)
+![Layers Diagram](https://github.com/xlgames-inc/XLE/wiki/images/xle_layers_diagram.png)
 
 XLE has been growing and changing rapidly. But there are clear architectural divisions. This diagram shows a rough outline of the major parts of the engine.
 
@@ -99,4 +99,3 @@ You can also find code documentation here:
 ##Dev team contact
 
 Please use: xle@xlgames.com to contact the dev team (in English or Korean).
-
