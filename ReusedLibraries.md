@@ -107,6 +107,11 @@ XLE will prefer to use libraries with permissive licenses (like MIT, BSD, etc) w
 * std::thread stand-in.
 * License: "zlib/libpng" License: http://opensource.org/licenses/zlib-license.php
 
+### Google DiffMatchPatch
+* https://code.google.com/p/google-diff-match-patch/
+* Library for finding text file differences
+* Licence: Apache License 2.0: http://www.apache.org/licenses/LICENSE-2.0
+
 ## Code/Data fragments
 
 ### Stefan Gustavson's Simplex Noise
