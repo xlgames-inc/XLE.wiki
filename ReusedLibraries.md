@@ -164,3 +164,8 @@ XLE will prefer to use libraries with permissive licenses (like MIT, BSD, etc) w
 * Opensource font file
 * License: SIL Open Font License v1.1: http://scripts.sil.org/OFL
 
+### StackWalker
+* http://stackwalker.codeplex.com/
+* retrieve the call stack on Win32 with DbgHelp.dll
+* License: http://www.opensource.org/licenses/bsd-license.php
+
