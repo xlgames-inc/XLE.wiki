@@ -48,13 +48,13 @@ Some engines and languages implement serialization via a reflection system. This
 There are some interesting existing libraries available. But many of these use boost -- either boost::fusion, or boost preprocessor macros. Ideally we would want to avoid adding a large set of dependencies on boost.
 
 There are some interesting references available:
-https://github.com/HeliumProject/Reflect
-http://www.extreme.indiana.edu/reflcpp/
-https://github.com/rticommunity/rticonnextdds-reflex
-http://pfultz2.com/blog/2012/07/31/reflection-in-under-100-lines/
-http://kifri.fri.uniza.sk/~chochlik/mirror-lib/html/
-https://github.com/tegesoft/camp
-https://github.com/Cylix/Reflex
+* https://github.com/HeliumProject/Reflect
+* http://www.extreme.indiana.edu/reflcpp/
+* https://github.com/rticommunity/rticonnextdds-reflex
+* http://pfultz2.com/blog/2012/07/31/reflection-in-under-100-lines/
+* http://kifri.fri.uniza.sk/~chochlik/mirror-lib/html/
+* https://github.com/tegesoft/camp
+* https://github.com/Cylix/Reflex
 
 ##Properties interface
 
