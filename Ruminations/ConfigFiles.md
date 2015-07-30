@@ -44,3 +44,23 @@ Also, configuration settings can often be complex types (with sub-containers and
 ##Reflection based systems
 
 Some engines and languages implement serialization via a reflection system. This is possible to do in C++ -- but requires some custom code and macros (etc).
+
+There are some interesting existing libraries available. But many of these use boost -- either boost::fusion, or boost preprocessor macros. Ideally we would want to avoid adding a large set of dependencies on boost.
+
+There are some interesting references available:
+https://github.com/HeliumProject/Reflect
+http://www.extreme.indiana.edu/reflcpp/
+https://github.com/rticommunity/rticonnextdds-reflex
+http://pfultz2.com/blog/2012/07/31/reflection-in-under-100-lines/
+http://kifri.fri.uniza.sk/~chochlik/mirror-lib/html/
+https://github.com/tegesoft/camp
+https://github.com/Cylix/Reflex
+
+##Properties interface
+
+It's also worth consider how "properties" work in C# to facilitate reflection. Many of the problems involving reflection based serialization occur when values stored in data don't match the actual class members exactly. Introducing the concept of "properties" helps add a layer between the two. Any extra processing required can be performed in get/set methods.
+
+In C++, it might be interesting to use lambdas as property functions (filling in trivial default implementations as necessary).
+
+This might provide a useful alternative to the standard patterns used for implementing reflection... One that could ultimately be more powerful.
+
