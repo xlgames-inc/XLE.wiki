@@ -202,12 +202,12 @@ Another possible extension would be to add "annotations" to accessors. Annotatio
 
 Class accessors make use of several other reusable XLE class.
 
-Type | Usage
+Type | Link | Usage
 ---- | ----
-**VariantFunctions** | This is a collection of functions with variant signatures, accessible by string name & type safe. We can store any type of function or functor object within a VariantFunctions. They work like normal C++ functions, except that the caller references the function they want with a string name (ie, determined at run-time, not link-time).
-**ImpliedTyping** | Parsing and conversion functions for value types.
-**ParameterBox** | A set of variants with string names (ie, VariantFunctions is for procedures as ParameterBox is for data)
-**InputStreamFormatter** and **XmlInputStreamFormatter** | Reads strongly structured text based serialized data
-**OutputStreamFormatter** | Writing equivalent of InputStreamFormatter
+**VariantFunctions** | [Docs](http://djewsbury.github.io/XLEDoc/html/class_utility_1_1_variant_functions.html) | This is a collection of functions with variant signatures, accessible by string name & type safe. We can store any type of function or functor object within a VariantFunctions. They work like normal C++ functions, except that the caller references the function they want with a string name (ie, determined at run-time, not link-time).
+**ImpliedTyping** | | Parsing and conversion functions for value types.
+**ParameterBox** | [Docs](http://djewsbury.github.io/XLEDoc/html/class_utility_1_1_parameter_box.html) | A set of variants with string names (ie, VariantFunctions is for procedures as ParameterBox is for data)
+**InputStreamFormatter** and **XmlInputStreamFormatter** | [Docs](http://djewsbury.github.io/XLEDoc/html/class_utility_1_1_input_stream_formatter.html) | Reads strongly structured text based serialized data
+**OutputStreamFormatter** |[Docs](http://djewsbury.github.io/XLEDoc/html/class_utility_1_1_output_stream_formatter.html) | Writing equivalent of InputStreamFormatter
 
-See doxygen docs for more information on these!
+Click the links to see more information from doxygen.
