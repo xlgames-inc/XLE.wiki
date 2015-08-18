@@ -1,0 +1,202 @@
+# Intro to XLE classes: Class Accessors!
+
+Let's look at some of the reusable classes in XLE. Any good engine needs a lot of core reusable C++ classes. Engines are more than just rendering technologies -- half of the work is moving and organizing data!
+
+This a quick introduction to the "Class Accessors" system.
+
+## Class Accessors for serialization in XLE.
+
+Many rendering technologies in XLE have a "settings" or "config" structure. These define the adjustable properties for things like lights,
+environment settings, water settings (etc). These objects need 2 critical types of "serialization" operations:
+
+- the editor must be able to change the value of an individual property referenced by string name
+ - for example, the editor makes changes like: set "Radius" to 5.f
+- we also need to be able to serialize and deserialize the entire object
+ - ideally we want to have a text-based serialization path for most objects
+ - and a binary-based serialization path for heavy objects
+
+Now, these serialization operations are similar, but also different. Typical C++ serialization patterns can't handle both
+cases easily.
+
+We want a single pattern that can handle all of the serialization paths. In higher level languages, we would use a reflection
+system to find the contents of an object. So, we will follow the same principle -- but we will do it in an interesting way.
+
+## Defining class accessors
+
+The class accessor system allows us to define "accessor" functions for classes, by creating a **GetAccessors** specialization:
+
+```C++
+template<> const ClassAccessors& GetAccessors<ShadowSettings>()
+{
+    static ClassAccessors props(typeid(ShadowSettings).hash_code());
+    static bool init = false;
+    if (!init) {
+        using Obj = ShadowSettings;
+        props.Add(u("FocusDistance"),           DefaultGet(Obj, _focusDistance),            DefaultSet(Obj, _focusDistance));
+        props.Add(u("WorldSpaceResolveBias"),   DefaultGet(Obj, _worldSpaceResolveBias),    DefaultSet(Obj, _worldSpaceResolveBias));
+        props.Add(u("MinBlurSearch"),           DefaultGet(Obj, _minBlurSearch),            DefaultSet(Obj, _minBlurSearch));
+        props.Add(u("MaxBlurSearch"),           DefaultGet(Obj, _maxBlurSearch),            DefaultSet(Obj, _maxBlurSearch));
+
+        props.Add(u("FrustumCount"),
+            DefaultGet(Obj, _frustumCount),
+            [](Obj& obj, unsigned value) { obj._frustumCount = Clamp(value, 1u, SceneEngine::MaxShadowTexturesPerLight); });
+
+        props.Add(u("TextureSize"),
+            DefaultGet(Obj, _textureSize),
+            [](Obj& obj, unsigned value) { obj._textureSize = 1<<(IntegerLog2(value-1)+1); });  // ceil to a power of two
+
+        props.Add(u("BlurAngleDegrees"),
+            [](const Obj& obj)          { return Rad2Deg(XlATan(obj._tanBlurAngle)); },
+            [](Obj& obj, float value)   { obj._tanBlurAngle = XlTan(Deg2Rad(value)); } );
+
+        init = true;
+    }
+    return props;
+}
+```
+
+"Accessors" are similar to "properties" in C#. They are get and set functions that are designed for serialization and data
+binding operations.
+
+Using the above class accessors function, we can now write:
+
+```C++
+ShadowSettings DeserializeShadowSettings(
+    InputStreamFormatter<utf8>& formatter)
+{
+    ShadowSettings result;
+    AccessorDeserialize(formatter, *this);
+    return result;
+}
+```
+
+Here, **AccessorDeserialize** is a general function that works for any object with a **GetAccessors** implementation.
+
+But the interesting thing is; we can do with this a minimum of macros and template code. There are many other similar systems
+written for C++; but they all tend to have the same drawbacks:
+- they involve complex templates and strange macros scattered about
+- or they require learning a new script language, with some preprocessing steps before compile
+- or they require a lot of special case changes within the class definition
+- or they require storing member as non-standard data types
+
+The advantage of the class accessors system, is we're focusing on just attaching get/set functions to string names. This gets
+the functionality we need, but avoids the big disadvantages
+- there's limited templates and macro code
+- no changes to class definition
+- no special preprocessing scripts or anything weird
+- GetAccessors is implemented in the .cpp file (not the .h file)
+- everything is type-safe!
+
+## Accessor definition
+
+Most accessors simply use the default get/set implementations:
+
+```C++
+props.Add(u("FocusDistance"),           DefaultGet(Obj, _focusDistance),            DefaultSet(Obj, _focusDistance));
+```
+
+DefaultGet and DefaultSet use a pointer-to-member-variable, and will just get and set the variable in a type-safe way.
+
+Some accessors need a special definition:
+
+```C++
+props.Add(u("BlurAngleDegrees"),
+    [](const Obj& obj)          { return Rad2Deg(XlATan(obj._tanBlurAngle)); },
+    [](Obj& obj, float value)   { obj._tanBlurAngle = XlTan(Deg2Rad(value)); } );
+```
+
+This is an example of a property that does a some basic math on get & set. So, this property will be serialized out as an angle in
+degrees (but stored in memory as the tangent of that angle).
+
+For read-only properties, use **nullptr** for the set accessor.
+
+## Related functions
+
+We can use **AccessorDeserialize** and **AccessorSerialize** for any type that has a **GetAccessors** implementation. Here is
+an example for **AccessorSerialize**:
+
+```C++
+void TerrainMaterialConfig::Write(OutputStreamFormatter& formatter) const
+{
+    AccessorSerialize(formatter, *this);
+}
+```
+
+Note that the system deserializes from text. So the correct parsing and conversation operations are automatically performed.
+
+We can use **CreateFromParameters** to create an object from a **ParameterBox**. (A **ParameterBox** is a set of variants with string names).
+
+```C++
+ParameterBox box({
+    std::make_pair(u("FocusDistance"), ".5f"),
+    std::make_pair(u("BlurAngleDegrees"), "12.f")});
+auto settings = CreateFromParameters<ShadowSettings>(box);
+```
+
+We can query a value of a specific type:
+
+```C++
+ShadowSettings settings;
+float focusDistance;
+bool success = GetAccessors<ShadowSettings>().TryGet(
+    focusDistance, settings, Hash64(u("FocusDistance")));
+if (success)
+    ...
+```
+
+We can set safely:
+
+```C++
+ShadowSettings& settings = ...;
+float newFocusDistance = 100.f;
+bool success = GetAccessors<ShadowSettings>().TryCastFrom(
+    settings, Hash64(u("FocusDistance")),
+    &newFocusDistance, ImpliedTyping::TypeOf<decltype(newFocusDistance)>());
+```
+
+## Complex accessors
+
+There is also support for arrays and "child lists". These work in similar ways to XML.
+
+```C++
+template<> const ClassAccessors& GetAccessors<Material>()
+{
+    static ClassAccessors props(typeid(Material).hash_code());
+    static bool init = false;
+    if (!init) {
+        using Obj = Material;
+        props.Add(
+            u("Texture"),
+            DefaultGetArray(Obj, _texture),
+            DefaultSetArray(Obj, _texture),
+            dimof(std::declval<Obj>()._texture));
+        props.AddChildList<Obj::ProcTextureSetting>(
+            u("ProcTextureSetting"),
+            DefaultCreate(Obj, _procTextures),
+            DefaultGetCount(Obj, _procTextures),
+            DefaultGetChildByIndex(Obj, _procTextures),
+            DefaultGetChildByKey(Obj, _procTextures));
+
+        init = true;
+    }
+    return props;
+}
+```
+
+More details for another day.
+
+
+## Implementation
+
+Class accessors make use of several other important XLE class.
+
+
+Type | Usage
+---- | ----
+**VariantFunctions** | This is a collection of functions with variant signatures, accessible by string name & type safe. We can store any type of function or functor object within a VariantFunctions. They work like normal C++ functions, except that the caller references the function they want with a string name (ie, determined at run-time, not link-time).
+**ImpliedTyping** | Parsing and conversion functions for value types.
+**ParameterBox** | A set of variants with string names (ie, VariantFunctions is for procedures, as ParameterBox is for data)
+**InputStreamFormatter** and **XmlInputStreamFormatter** | Reads strongly structured text based serialized data
+**OutputStreamFormatter** | Writes structured text based data
+
+See doxygen docs for more information on these!

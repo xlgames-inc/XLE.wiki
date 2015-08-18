@@ -91,6 +91,12 @@ Page | Contents
 [Coding Tricks](CodingTricks) | Coding tricks with XLE libraries
 [Multi-platform](Multiplatform) | Multi-platform status
 
+##Intro to classes
+
+Page | Contents
+---- | ----
+[Class Accessors](IntroToClassAccessors) | ClassAccessors metaprogramming helpers
+
 ##Code documentation
 You can also find code documentation here:
 [XLE Code Documentation](http://djewsbury.github.io/XLEDoc/html/index.html)
