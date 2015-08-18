@@ -92,7 +92,10 @@ the functionality we need, but avoids the big disadvantages
 Most accessors simply use the default get/set implementations:
 
 ```C++
-props.Add(u("FocusDistance"),           DefaultGet(Obj, _focusDistance),            DefaultSet(Obj, _focusDistance));
+props.Add(
+    u("FocusDistance"),
+    DefaultGet(Obj, _focusDistance),
+    DefaultSet(Obj, _focusDistance));
 ```
 
 DefaultGet and DefaultSet use a pointer-to-member-variable, and will just get and set the variable in a type-safe way.
@@ -100,7 +103,8 @@ DefaultGet and DefaultSet use a pointer-to-member-variable, and will just get an
 Some accessors need a special definition:
 
 ```C++
-props.Add(u("BlurAngleDegrees"),
+props.Add(
+    u("BlurAngleDegrees"),
     [](const Obj& obj)          { return Rad2Deg(XlATan(obj._tanBlurAngle)); },
     [](Obj& obj, float value)   { obj._tanBlurAngle = XlTan(Deg2Rad(value)); } );
 ```
