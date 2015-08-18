@@ -211,3 +211,224 @@ Type | Link | Usage
 **OutputStreamFormatter** |[Docs](http://djewsbury.github.io/XLEDoc/html/class_utility_1_1_output_stream_formatter.html) | Writing equivalent of InputStreamFormatter
 
 Click the links to see more information from doxygen.
+
+
+## Example
+
+Here is a full example of a complex class using class accessors for serialization.
+
+(Header file)
+
+```C++
+#pragma once
+
+#include "../Assets/Assets.h"
+#include "../Assets/AssetUtils.h"
+#include "../Math/Vector.h"
+#include "../Core/Types.h"
+#include "../Utility/UTFUtils.h"
+#include <vector>
+
+namespace Utility
+{
+    template<typename CharType> class InputStreamFormatter;
+    class OutputStreamFormatter;
+}
+
+namespace SceneEngine
+{
+    class TerrainMaterialConfig
+    {
+    public:
+        class StrataMaterial
+        {
+        public:
+            class Strata
+            {
+            public:
+                ::Assets::rstring _texture[3];
+                float _mappingConstant[3];
+                float _endHeight;
+
+                Strata();
+            };
+            std::vector<Strata> _strata;
+            unsigned _id;
+
+            StrataMaterial();
+        };
+
+        class GradFlagMaterial
+        {
+        public:
+            ::Assets::rstring _texture[5];
+            float _mappingConstant[5];
+            unsigned _id;
+
+            GradFlagMaterial();
+        };
+
+        class ProcTextureSetting
+        {
+        public:
+            ::Assets::rstring _name;
+            ::Assets::rstring _texture[2];
+            float _hgrid, _gain;
+
+            ProcTextureSetting();
+        };
+
+        UInt2 _diffuseDims;
+        UInt2 _normalDims;
+        UInt2 _paramDims;
+        std::vector<StrataMaterial>     _strataMaterials;
+        std::vector<GradFlagMaterial>   _gradFlagMaterials;
+        std::vector<ProcTextureSetting> _procTextures;
+
+        ::Assets::DirectorySearchRules  _searchRules;
+
+        void Write(Utility::OutputStreamFormatter& formatter) const;
+
+        TerrainMaterialConfig();
+        TerrainMaterialConfig(
+            InputStreamFormatter<utf8>& formatter,
+            const ::Assets::DirectorySearchRules& searchRules);
+        ~TerrainMaterialConfig();
+
+            // the following constructor is intended for performance comparisons only
+        TerrainMaterialConfig(
+            InputStreamFormatter<utf8>& formatter,
+            const ::Assets::DirectorySearchRules& searchRules,
+            bool);
+    };
+}
+```
+
+(cpp file)
+
+```C++
+#include "TerrainMaterial.h"
+#include "../Utility/Meta/ClassAccessorsImpl.h"
+#include "../Utility/Meta/AccessorSerialize.h"
+
+template<> const ClassAccessors& GetAccessors<SceneEngine::TerrainMaterialConfig>()
+{
+    using Obj = SceneEngine::TerrainMaterialConfig;
+    static ClassAccessors props(typeid(Obj).hash_code());
+    static bool init = false;
+    if (!init) {
+        props.Add(u("DiffuseDims"), DefaultGet(Obj, _diffuseDims),  DefaultSet(Obj, _diffuseDims));
+        props.Add(u("NormalDims"),  DefaultGet(Obj, _normalDims),   DefaultSet(Obj, _normalDims));
+        props.Add(u("ParamDims"),   DefaultGet(Obj, _paramDims),    DefaultSet(Obj, _paramDims));
+
+        props.AddChildList<Obj::GradFlagMaterial>(
+            u("GradFlagMaterial"),
+            DefaultCreate(Obj, _gradFlagMaterials),
+            DefaultGetCount(Obj, _gradFlagMaterials),
+            DefaultGetChildByIndex(Obj, _gradFlagMaterials),
+            DefaultGetChildByKey(Obj, _gradFlagMaterials));
+
+        props.AddChildList<Obj::ProcTextureSetting>(
+            u("ProcTextureSetting"),
+            DefaultCreate(Obj, _procTextures),
+            DefaultGetCount(Obj, _procTextures),
+            DefaultGetChildByIndex(Obj, _procTextures),
+            DefaultGetChildByKey(Obj, _procTextures));
+
+        init = true;
+    }
+    return props;
+}
+
+template<> const ClassAccessors& GetAccessors<SceneEngine::TerrainMaterialConfig::GradFlagMaterial>()
+{
+    using Obj = SceneEngine::TerrainMaterialConfig::GradFlagMaterial;
+    static ClassAccessors props(typeid(Obj).hash_code());
+    static bool init = false;
+    if (!init) {
+        props.Add(u("MaterialId"),  DefaultGet(Obj, _id),   DefaultSet(Obj, _id));
+        props.Add(
+            u("Texture"),
+            DefaultGetArray(Obj, _texture),
+            DefaultSetArray(Obj, _texture),
+            dimof(std::declval<Obj>()._texture));
+        props.Add(
+            u("Mapping"),
+            DefaultGetArray(Obj, _mappingConstant),
+            DefaultSetArray(Obj, _mappingConstant),
+            dimof(std::declval<Obj>()._texture));
+        props.Add(
+            u("Key"),
+            [](const Obj& mat) { return mat._id; },
+            nullptr);
+
+        init = true;
+    }
+    return props;
+}
+
+template<> const ClassAccessors& GetAccessors<SceneEngine::TerrainMaterialConfig::ProcTextureSetting>()
+{
+    using Obj = SceneEngine::TerrainMaterialConfig::ProcTextureSetting;
+    static ClassAccessors props(typeid(Obj).hash_code());
+    static bool init = false;
+    if (!init) {
+        props.Add(u("Name"), DefaultGet(Obj, _name), DefaultSet(Obj, _name));
+        props.Add(
+            u("Texture"),
+            DefaultGetArray(Obj, _texture),
+            DefaultSetArray(Obj, _texture),
+            dimof(std::declval<Obj>()._texture));
+        props.Add(u("HGrid"), DefaultGet(Obj, _hgrid), DefaultSet(Obj, _hgrid));
+        props.Add(u("Gain"), DefaultGet(Obj, _gain), DefaultSet(Obj, _gain));
+        init = true;
+    }
+    return props;
+}
+
+namespace SceneEngine
+{
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+
+    void TerrainMaterialConfig::Write(OutputStreamFormatter& formatter) const
+    {
+        AccessorSerialize(formatter, *this);
+    }
+
+    TerrainMaterialConfig::TerrainMaterialConfig()
+    {
+        _diffuseDims = _normalDims = _paramDims = UInt2(32, 32);
+    }
+
+    TerrainMaterialConfig::TerrainMaterialConfig(
+        InputStreamFormatter<utf8>& formatter,
+        const ::Assets::DirectorySearchRules& searchRules)
+    : TerrainMaterialConfig()
+    {
+        AccessorDeserialize(formatter, *this);
+    }
+
+    TerrainMaterialConfig::~TerrainMaterialConfig() {}
+
+    TerrainMaterialConfig::GradFlagMaterial::GradFlagMaterial()
+    {
+        _id = 0;
+        for (auto&m:_mappingConstant) m = 0.f;
+    }
+
+    TerrainMaterialConfig::StrataMaterial::StrataMaterial()
+    {
+        _id = 0;
+    }
+
+    TerrainMaterialConfig::StrataMaterial::Strata::Strata()
+    {
+        for (auto&m:_mappingConstant) m = 1.f;
+        _endHeight = 0.f;
+    }
+
+    TerrainMaterialConfig::ProcTextureSetting::ProcTextureSetting()
+        : _hgrid(100.f), _gain(.5f) {}
+}
+```
