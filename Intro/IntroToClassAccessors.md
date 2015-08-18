@@ -23,7 +23,7 @@ system to find the contents of an object. So, we will follow the same principle 
 
 ## Defining class accessors
 
-The class accessor system allows us to define "accessor" functions for classes, by creating a **GetAccessors** specialization:
+The class accessors system allows us to define "accessor" functions for classes (which are basically just get and set functions). We do this by creating a **GetAccessors** specialization:
 
 ```C++
 template<> const ClassAccessors& GetAccessors<ShadowSettings>()
@@ -189,18 +189,25 @@ template<> const ClassAccessors& GetAccessors<Material>()
 
 More details for another day.
 
+## Future improvements
+
+In addition to serialization, class accessors also provide a perfect interface for scripting.
+Currently XLE has some integration with both lua and IronPython for scripting tasks. These can be expanded to interface with class accessors easily.
+
+In particular, by tieing in accessors to the .net DLR, we can allow IronPython (or any .net language) to use class accessors as if they were just .net properties. Given the similarity in concepts, this should be quite robust.
+
+Another possible extension would be to add "annotations" to accessors. Annotations are used in .net to enable or disable serialization, and to help with data binding (for example, to a DataGrid). Some similar behavior could be added using the same pattern.
 
 ## Implementation
 
-Class accessors make use of several other important XLE class.
-
+Class accessors make use of several other reusable XLE class.
 
 Type | Usage
 ---- | ----
 **VariantFunctions** | This is a collection of functions with variant signatures, accessible by string name & type safe. We can store any type of function or functor object within a VariantFunctions. They work like normal C++ functions, except that the caller references the function they want with a string name (ie, determined at run-time, not link-time).
 **ImpliedTyping** | Parsing and conversion functions for value types.
-**ParameterBox** | A set of variants with string names (ie, VariantFunctions is for procedures, as ParameterBox is for data)
+**ParameterBox** | A set of variants with string names (ie, VariantFunctions is for procedures as ParameterBox is for data)
 **InputStreamFormatter** and **XmlInputStreamFormatter** | Reads strongly structured text based serialized data
-**OutputStreamFormatter** | Writes structured text based data
+**OutputStreamFormatter** | Writing equivalent of InputStreamFormatter
 
 See doxygen docs for more information on these!
