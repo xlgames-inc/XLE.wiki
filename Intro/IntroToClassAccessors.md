@@ -203,7 +203,7 @@ Another possible extension would be to add "annotations" to accessors. Annotatio
 Class accessors make use of several other reusable XLE class.
 
 Type | Link | Usage
----- | ----
+---- | ---- | ----
 **VariantFunctions** | [Docs](http://djewsbury.github.io/XLEDoc/html/class_utility_1_1_variant_functions.html) | This is a collection of functions with variant signatures, accessible by string name & type safe. We can store any type of function or functor object within a VariantFunctions. They work like normal C++ functions, except that the caller references the function they want with a string name (ie, determined at run-time, not link-time).
 **ImpliedTyping** | | Parsing and conversion functions for value types.
 **ParameterBox** | [Docs](http://djewsbury.github.io/XLEDoc/html/class_utility_1_1_parameter_box.html) | A set of variants with string names (ie, VariantFunctions is for procedures as ParameterBox is for data)
