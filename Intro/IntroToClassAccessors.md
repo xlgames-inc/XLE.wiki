@@ -198,6 +198,10 @@ In particular, by tieing in accessors to the .net DLR, we can allow IronPython (
 
 Another possible extension would be to add "annotations" to accessors. Annotations are used in .net to enable or disable serialization, and to help with data binding (for example, to a DataGrid). Some similar behavior could be added using the same pattern.
 
+## Performance
+
+Deserialization performance is significantly slower than a hand-written deserialization method. This is ok for many purposes (and fine for graphics configuration objects in the editor). But for objects that are very large, or are deserialized frequently, it is recommended to write custom deserialization methods (potentially using the **BlockSerializer** or **InputStreamFormatter** depending on the type of object).
+
 ## Implementation
 
 Class accessors make use of several other reusable XLE class.
