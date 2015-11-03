@@ -10,3 +10,6 @@ Recommended pages: <BR>
 
 Also: <BR>
 [XLE Code Documentation](http://djewsbury.github.io/XLEDoc/html/index.html)
+
+[Appveyor CI page](https://ci.appveyor.com/project/djewsbury/xle)
+![BuildStatusBadge](https://ci.appveyor.com/api/projects/status/github/xlgames-inc/xle?svg=true)
