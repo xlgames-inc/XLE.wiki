@@ -1,15 +1,18 @@
 #Getting started compiling XLE
 
-The first few steps for compiling XLE are a little complicated. Engines are big, and there's a lot of surface-area to make compilation difficult. But here is a step-by-step process.
+The first few steps for compiling XLE are a little complicated. Engines are big, and there's a lot of surface-area to make compilation difficult. 
+
+In many cases, XLE can be compiled without any special changes. But here is a step-by-step process.
 
 ##Basic requirements (Windows)
 
 XLE currently only includes project files for VS2013 (with Update 3).
 If you need Visual Studio, you can get a "community edition" from http://www.visualstudio.com.
+You can use the VS2015 IDE if you use the VS2013 toolchain.
 
 For windows development, you should have the following installed:
 - **Windows SDK 8.1** (search for Windows SDK on *MSDN.microsoft.com*)
- - this includes the latest DirectX headers
+ - XLE compiles against DX11.1 -- so you will need recent DirectX headers
 - **Java runtime** (https://java.com/download)
 - **Microsoft Ribbon for WPF** (this is used to compile ribbons for GUI tools)
  - install from https://msdn.microsoft.com/en-us/library/ff799534.aspx
@@ -25,31 +28,20 @@ I use javascript and the Windows Script Host for this because it's available on 
 
 ##First Steps
 
-Please set the following environment variables:
+There are some (optional) environment variables that you can use to customize your environment.
 
 Variable | Value
 ----- | -----
-**WINSDK_DIR** | The install directory for the Windows 8.1 SDK (default: *C:\Program Files (x86)\Windows Kits\8.1*). This is required so that XLE can find the include and header files for the SDK. See *x86.props* and *x64.props* for details about how this is referenced.
+**WINSDK_DIR** | The install directory for the Windows 8.1 SDK (default: *C:\Program Files (x86)\Windows Kits\8.1*). This can be skipped if the SDK directories are setup in Visual Studio options. See *x86.props* and *x64.props* for details about how this is referenced.
 **XLE_DIR** |  Root XLE directory (eg, c:\XLE). This can be skipped if just compiling the samples for XLE. But game code that uses XLE won't sit in the same directory structure as XLE, so we need this define to find XLE header #included from game code.
-**CLASSPATH** | Class path is used by Java to find java executables. You must add antlr jar to your class path *(it should be << xle dir >>\Foreign\Antlr-3.4\antlr-3.4-complete.jar)*
 
 You must make sure that Visual Studio can find java.exe.
 - You can add java to your path
 - or you can use the "Executable Directories" part of your Microsoft.Cpp.*.user.props
 
-Java is used to execute Antlr, which is used for the shader parser. The Antlr execution actually happens during the compile process, so you'll get compile errors if CLASSPATH isn't set correctly.
+Java is used to execute Antlr, which is used for the shader parser. This is executed via a custom build step from Visual Studio.
 
 Note that to actually change ribbon in the tools, you'll also need Windows SDK 7.1. Ahh, it's a hassle. But I've included the output .ribbon file in git so most people won't need that.
-
-##Unzip foreign libraries
-
-You must do the following manually:
-
-1. Open the folder: **Foreign\OpenCOLLADA\COLLADASaxFrameworkLoader**
-1. Unzip **CompressedLibFiles.7z** using 7-Zip (http://www.7-zip.org/)
-1. Just use "Extract Here" -- this will create a new "lib" folder
-
-The .lib files for this library are a little too big for Github (and anyway, it's just inconvenient if they are very large). There seems to be some problem in these .lib files, it's not clear why they are so big and wierd.
 
 ##Optional installs
 
@@ -72,7 +64,7 @@ Open **Solutions\Global.sln**. This is called "global.sln" because it contains a
 
 There is a **"HelloWorld"** sample. This is a good place to start. Look in the "Samples" folder of the solution.
 
-If you've just got the latest version from git, there's a chance that there is a compile error in one of the configurations. In general, "Debug|Win32" should be the best reliable configuration.
+If you've just got the latest version from git, there's a chance that there is a compile error in one of the configurations. In general, "Debug|x64" should be the best reliable configuration.
 
 ##Copy d3dcompiler_47.dll
 
@@ -101,7 +93,5 @@ If you can't compile, please contact the dev team at: xle@xlgames.com.
 ##Improvements required
 
 Future improvements to make it a little easier
-- [ ] find a way to use Antlr jar without changing CLASSPATH
 - [ ] Setup precompiled headers for faster compiles
-- [ ] The .net projects in the solution re-compile every time! This appears to be an issue in Visual Studio related to the resources within these projects. Hopefully it should be fixed with an upgrade to VS2012. If you're not using these projects, you can just remove them from the solution.
-- [ ] better error messages when d3dcompiler_47.dll can't be found
+- [ ] Maybe native support for Visual Studio 2015
