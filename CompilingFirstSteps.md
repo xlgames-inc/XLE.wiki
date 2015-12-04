@@ -39,9 +39,7 @@ You must make sure that Visual Studio can find java.exe.
 - You can add java to your path
 - or you can use the "Executable Directories" part of your Microsoft.Cpp.*.user.props
 
-Java is used to execute Antlr, which is used for the shader parser. This is executed via a custom build step from Visual Studio.
-
-Note that to actually change ribbon in the tools, you'll also need Windows SDK 7.1. Ahh, it's a hassle. But I've included the output .ribbon file in git so most people won't need that.
+Java is used to execute Antlr, which is used for the shader parser. This is executed via a custom build step from Visual Studio. You don't need this for normal usage. If you don't want to install Java, feel free to remove all of the projects from the "Tools/ShaderTool" folder in the solution.
 
 ##Optional installs
 
@@ -61,7 +59,6 @@ You may need to copy the .dll files to the XLE\Finals_* directories
 
 Open **Solutions\Global.sln**. This is called "global.sln" because it contains all elements of XLE, including multiple start-up projects. XLE is split up into many smaller projects. In a game large project, the solution file may become too big to contain all of XLE as well as the game, so it's recommended to use multiple solution files for very big projects.
 
-
 There is a **"HelloWorld"** sample. This is a good place to start. Look in the "Samples" folder of the solution.
 
 If you've just got the latest version from git, there's a chance that there is a compile error in one of the configurations. In general, "Debug|x64" should be the best reliable configuration.
@@ -78,6 +75,7 @@ You may encounter one of the following errors while compiling for the first time
 
 Error | Solution
 ---- | -----
+fatal error C1192: #using failed on '..\Finals_Debug64\LevelEditorCore.dll' | The level editor is only enabled to compile in x64 builds. You can run the projects in the "Samples" folder in Win32 builds. But you must use a x64 configuration to run the LevelEditor.
 Cannot open include file: 'd3d11_1.h' | This header is part of DirectX11.1, which is distributed in Windows SDK 8.1. XLE needs some way to know where your Windows SDK is. You have 2 options. You can: <ul><li>set your **WINSDK_DIR** environment variable.</li><li>Or (if you know what you're doing), you can modify your Microsoft.Cpp.Win32.user.props & Microsoft.Cpp.x64.user.props files to point to the "shared" and "um" include and library folders in the sdk</li></ul>
 Errors from "tinythread.h" (like '\_\_asm' keyword not supported) | You might be compiling a x64 configuration. Try Win32.
 warning msb3245: Could not resolve this reference. Could not locate the assembly "Microsoft.Windows.Shell" | You need to install Microsoft Ribbon For WPF. See  https://msdn.microsoft.com/en-us/library/ff799534.aspx
