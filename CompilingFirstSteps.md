@@ -73,15 +73,20 @@ Normally, this means you will need to copy **d3dcompiler_47.dll** to the **Final
 
 You may encounter one of the following errors while compiling for the first time.
 
-Error | Solution
----- | -----
-fatal error C1192: #using failed on '..\Finals_Debug64\LevelEditorCore.dll' | The level editor is only enabled to compile in x64 builds. You can run the projects in the "Samples" folder in Win32 builds. But you must use a x64 configuration to run the LevelEditor.
-Cannot open include file: 'd3d11_1.h' | This header is part of DirectX11.1, which is distributed in Windows SDK 8.1. XLE needs some way to know where your Windows SDK is. You have 2 options. You can: <ul><li>set your **WINSDK_DIR** environment variable.</li><li>Or (if you know what you're doing), you can modify your Microsoft.Cpp.Win32.user.props & Microsoft.Cpp.x64.user.props files to point to the "shared" and "um" include and library folders in the sdk</li></ul>
-Errors from "tinythread.h" (like '\_\_asm' keyword not supported) | You might be compiling a x64 configuration. Try Win32.
-warning msb3245: Could not resolve this reference. Could not locate the assembly "Microsoft.Windows.Shell" | You need to install Microsoft Ribbon For WPF. See  https://msdn.microsoft.com/en-us/library/ff799534.aspx
-Failure during conversion to COFF: file invalid or corrupt | You may need to upgrade to the latest version of Visual Studio. Search on www.visualstudio.com.
-error MC3072: The property 'WindowChrome.IsHitTestVisibleInChrome' does not exist in XML namespace 'clr-namespace:Microsoft.Windows.Shell;assembly=Microsoft.Windows.Shell'. Line 307 Position 48. | The GUI tools are not compiling under VS2013 currently. There is a problem with the Microsoft's ribbon library. However, the rest of the engine should work.
-After running, just get a lot of InvalidResource exceptions | Make sure you have d3dcompiler_47.dll in the same directory as your executable
+Errors & Solutions |
+---- |
+**Cannot open include file: 'd3d11_1.h'** | 
+This header is part of DirectX11.1, which is distributed in Windows SDK 8.1. XLE needs some way to know where your Windows SDK is. You have 2 options. You can: <ul><li>set your **WINSDK_DIR** environment variable.</li><li>Or (if you know what you're doing), you can modify your Microsoft.Cpp.Win32.user.props & Microsoft.Cpp.x64.user.props files to point to the "shared" and "um" include and library folders in the sdk</li></ul> |
+**fatal error C1192: #using failed on '..\Finals_Debug64\LevelEditorCore.dll'** | 
+This can happen when attempt to compile a Level Editor project in Win32 configuration. The level editor is only enabled to compile in x64 builds. You can run the projects in the "Samples" folder in Win32 builds. But you must use a x64 configuration to run the LevelEditor. |
+**warning msb3245: Could not resolve this reference. Could not locate the assembly "Microsoft.Windows.Shell"** | 
+Visual Studio must be trying to recompile a "ribbon" for a toolbar in a GUI app. This should not normally happen. But you can compile the ribbon by installing Microsoft Ribbon For WPF. See  https://msdn.microsoft.com/en-us/library/ff799534.aspx |
+**Failure during conversion to COFF: file invalid or corrupt** |
+This is a known bug in some versions of Visual Studio. You may need to upgrade to the latest version of Visual Studio. Search on www.visualstudio.com. |
+**After running, just get a lot of InvalidResource exceptions** |
+Make sure you have d3dcompiler_47.dll in the same directory as your executable. See the section on this page. |
+
+If your OS is set to certain code pages, you might also see UTF-8 related compile errors. This happens if there is an extended character in a source file. If the character is in a comment, feel free to delete the comment. Otherwise you can try loading Visual Studio in the en-US locale.
 
 ##Dev team contact
 
