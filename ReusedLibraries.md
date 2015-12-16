@@ -169,3 +169,9 @@ XLE will prefer to use libraries with permissive licenses (like MIT, BSD, etc) w
 * retrieve the call stack on Win32 with DbgHelp.dll
 * License: http://www.opensource.org/licenses/bsd-license.php
 
+## Plustache (Mustache for C++)
+* https://github.com/mrtazz/plustache
+* string templating library
+* Licence: https://github.com/mrtazz/plustache/blob/master/LICENSE
+
+
