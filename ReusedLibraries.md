@@ -174,4 +174,8 @@ XLE will prefer to use libraries with permissive licenses (like MIT, BSD, etc) w
 * string templating library
 * Licence: https://github.com/mrtazz/plustache/blob/master/LICENSE
 
+## CustomTabControl
+* http://www.codeproject.com/Articles/91387/Painting-Your-Own-Tabs-Second-Edition
+* Customizable version of the windows forms tab control
+* Licence: http://www.codeproject.com/info/cpol10.aspx (CPOL 1.02)
 
