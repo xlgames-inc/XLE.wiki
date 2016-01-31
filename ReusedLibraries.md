@@ -179,3 +179,13 @@ XLE will prefer to use libraries with permissive licenses (like MIT, BSD, etc) w
 * Customizable version of the windows forms tab control
 * Licence: http://www.codeproject.com/info/cpol10.aspx (CPOL 1.02)
 
+## CustomTabControl
+* http://www.codeproject.com/Articles/91387/Painting-Your-Own-Tabs-Second-Edition
+* Customizable version of the windows forms tab control
+* Licence: http://www.codeproject.com/info/cpol10.aspx (CPOL 1.02)
+
+## Fast ISPC Texture Compressor
+* https://github.com/GameTechDev/ISPCTextureCompressor
+* SIMD texture compressor for intel chips
+* License: https://github.com/GameTechDev/ISPCTextureCompressor/blob/master/ISPC%20Texture%20Compressor/license.txt
+
