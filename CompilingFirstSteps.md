@@ -11,7 +11,7 @@ If you need Visual Studio, you can get a "community edition" from http://www.vis
 You can use the VS2015 IDE if you use the VS2013 toolchain.
 
 For windows development, you should have the following installed:
-- **Windows SDK 8.1** (search for Windows SDK on *MSDN.microsoft.com*)
+- **Windows SDK 8.1** or **Windows SDK 10** (search for Windows SDK on *MSDN.microsoft.com*)
  - XLE compiles against DX11.1 -- so you will need recent DirectX headers
 - **Java runtime** (https://java.com/download)
 - **Microsoft Ribbon for WPF** (this is used to compile ribbons for GUI tools)
@@ -54,6 +54,21 @@ Install to the folder:
 You can enable it by setting the define **AO_IMPLEMENTATION** to **AO_IMPLEMENTATION_GFSDK** in *SceneEngine\AmbientOcclusion.cpp*
 
 You may need to copy the .dll files to the XLE\Finals_* directories
+
+##Windows 10 notes
+
+To run in debug mode, you need to install the "DirectX 11 Debug Layer for Windows 10." This is an important debugging library for graphics development. DirectX will complain if you don't have it installed.
+
+The easiest way to get it is to install the Windows 10 SDK (from Microsoft). This should automatically install and enable it (but search on Stack Exchange if you still have problems)
+
+##Visual Studio 2015
+
+XLE can be compiled in Visual Studio 2015. However, the project files are still in VS2013 format. To use VS2015, follow these steps:
+
+1. Use the automatic conversion to upgrade to VS 2015 (ie, this will be an option when first opening the solution -- or "Retarget" the project in the solution explorer)
+1. Recompile DirectXTex libraries (by opening *Foreign/DirectXTex/DirectXTex/DirectXTex_Desktop_2013.sln* and doing a batch rebuild of all targets)
+
+At the moment XLE is attempting to maintain support for both VS2013 & VS015. So please be aware that VS2015 supports some C++11/14/17 features that VS2013 does not. 
 
 ##Starting compilation
 
