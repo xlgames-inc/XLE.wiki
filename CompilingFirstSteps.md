@@ -6,16 +6,13 @@ In many cases, XLE can be compiled without any special changes. But here is a st
 
 ##Basic requirements (Windows)
 
-XLE currently only includes project files for VS2013 (with Update 3).
+XLE currently only includes project files for VS2013 (with Update 3). However, VS2015 is also supported (see below)
 If you need Visual Studio, you can get a "community edition" from http://www.visualstudio.com.
-You can use the VS2015 IDE if you use the VS2013 toolchain.
 
 For windows development, you should have the following installed:
 - **Windows SDK 8.1** or **Windows SDK 10** (search for Windows SDK on *MSDN.microsoft.com*)
  - XLE compiles against DX11.1 -- so you will need recent DirectX headers
 - **Java runtime** (https://java.com/download)
-- **Microsoft Ribbon for WPF** (this is used to compile ribbons for GUI tools)
- - install from https://msdn.microsoft.com/en-us/library/ff799534.aspx
 
 (You also need .Net 4.0. But that should be included with Visual Studio).
 
@@ -24,7 +21,7 @@ For windows development, you should have the following installed:
 Building in Visual Studio will execute a javascript script that will modify some of the .obj files. This is for recording build time and date. On some PCs it's possible that executing javascript will be disabled for security. That's ok, it just means that build date and some version information won't be available.
 To see the scripts, look in Solutions\BuildScripts.js.
 Note that this script will execute "git describe" so it needs to be able to find a version of git.exe to execute.
-I use javascript and the Windows Script Host for this because it's available on all Windows PCs without any extra dependencies (though obviously it's limited to Windows PCs)
+I use javascript and the Windows Script Host for this because it's available on all Windows PCs without any extra dependencies (though these particular scripts are limited to Windows PCs)
 
 ##First Steps
 
@@ -78,11 +75,9 @@ There is a **"HelloWorld"** sample. This is a good place to start. Look in the "
 
 If you've just got the latest version from git, there's a chance that there is a compile error in one of the configurations. In general, "Debug|x64" should be the best reliable configuration.
 
-##Copy d3dcompiler_47.dll
+##Check for d3dcompiler_47.dll
 
-**d3dcompiler_47.dll** needs to be reachable for shader compilation. If the engine can't find this, no shaders will be compiled.
-
-Normally, this means you will need to copy **d3dcompiler_47.dll** to the **Finals_Debug32** and **Finals_Profile32** directory. This dll is part of the DirectX redistributable (if you have the latest DirectX installed, just do a search in your Windows folder).
+**d3dcompiler_47.dll** needs to be reachable for shader compilation. If the engine can't find this, no shaders will be compiled. I've included this dll in the repository to make this step easier (it's covered under a permissive Microsoft redistribution license). However, if you're using a different output directory, you'll need to make sure this dll is accessible.
 
 ##Common errors
 
@@ -91,7 +86,7 @@ You may encounter one of the following errors while compiling for the first time
 Errors & Solutions |
 ---- |
 **Cannot open include file: 'd3d11_1.h'** | 
-This header is part of DirectX11.1, which is distributed in Windows SDK 8.1. XLE needs some way to know where your Windows SDK is. You have 2 options. You can: <ul><li>set your **WINSDK_DIR** environment variable.</li><li>Or (if you know what you're doing), you can modify your Microsoft.Cpp.Win32.user.props & Microsoft.Cpp.x64.user.props files to point to the "shared" and "um" include and library folders in the sdk</li></ul> |
+This header is part of DirectX11.1, which is distributed in Windows SDK 8.1 (or SDK 10). XLE needs some way to know where your Windows SDK is. You have 2 options. You can: <ul><li>set your **WINSDK_DIR** environment variable.</li><li>Or (if you know what you're doing), you can modify your Microsoft.Cpp.Win32.user.props & Microsoft.Cpp.x64.user.props files to point to the "shared" and "um" include and library folders in the sdk</li></ul> |
 **fatal error C1192: #using failed on '..\Finals_Debug64\LevelEditorCore.dll'** | 
 This can happen when attempt to compile a Level Editor project in Win32 configuration. The level editor is only enabled to compile in x64 builds. You can run the projects in the "Samples" folder in Win32 builds. But you must use a x64 configuration to run the LevelEditor. |
 **warning msb3245: Could not resolve this reference. Could not locate the assembly "Microsoft.Windows.Shell"** | 
@@ -112,4 +107,3 @@ If you can't compile, please contact the dev team at: xle@xlgames.com.
 
 Future improvements to make it a little easier
 - [ ] Setup precompiled headers for faster compiles
-- [ ] Maybe native support for Visual Studio 2015
